@@ -6,7 +6,9 @@
     "logout": "로그아웃",
     "user": "{name} ({role})",
     "ready": "모의 서버가 준비되었습니다. 테이블 {count}개.",
-    "profile": "마이페이지"
+    "profile": "마이페이지",
+    "settings": "환경 설정",
+    "copyright": "© 2026 vfunc-framework"
   },
   "theme": {
     "indigo": "인디고 SaaS",
@@ -64,6 +66,14 @@
     },
     "licenses": "오픈소스 라이선스",
     "privacyOfficer": "개인정보 문의: {email}"
+  },
+  "sysmsgView": {
+    "version": "버전 선택",
+    "latest": "최신",
+    "older": "< 과거 버전",
+    "newer": "최신 버전 >",
+    "effectiveDate": "시행일 {date}",
+    "retention": "약관 및 개인정보 처리방침 동의 일시와 시행 버전은 관련 법령에 따라 동의 증적 이력으로 보관됩니다."
   },
   "register": {
     "title": "회원가입",
@@ -250,7 +260,20 @@
     "email": "이메일",
     "unassigned": "선택 가능",
     "assigned": "부여됨",
-    "deleteHint": "계정과 동의 이력이 삭제됩니다."
+    "deleteHint": "계정과 동의 이력이 삭제됩니다.",
+    "agreements": "동의 이력",
+    "agreementsTitle": "약관 동의 이력 · {id}",
+    "agreementsLead": "{name} ({id}) 계정의 약관·개인정보 동의 증적 이력입니다.",
+    "agreeTypeLabel": "동의 항목",
+    "agreeStatus": "동의 여부",
+    "agreeVersion": "시행 버전",
+    "agreedAt": "동의 일시",
+    "agreeType": {
+      "TERMS": "서비스 이용약관",
+      "PRIVACY": "개인정보 처리방침",
+      "MARKETING": "마케팅 정보 수신",
+      "MARKETING_NIGHT": "야간 광고성 정보 수신"
+    }
   },
   "rolemenu": {
     "roles": "역할",

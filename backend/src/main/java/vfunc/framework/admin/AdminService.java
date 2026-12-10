@@ -279,6 +279,18 @@ public class AdminService {
         return Dates.plain(rows);
     }
 
+    /** The terms/privacy/marketing agreement audit history of a single user. */
+    public List<Map<String, Object>> userAgreements(String userId) {
+        String id = atMost(text(userId), "The user id", 50);
+        if (id.isEmpty()) {
+            return List.of();
+        }
+        if (users.find(id) == null) {
+            throw new ApiException(404, "NOT_FOUND", "There is no such user.");
+        }
+        return Dates.plain(db.userAgreements(id));
+    }
+
     /** A new account (with a password the rules accept) or the data of an existing one; the roles are replaced. */
     public Map<String, Object> saveUser(Map<String, Object> p, SessionUser admin, String ip) {
         String id = required(p.get("userId"), "The user id", 50);

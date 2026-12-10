@@ -35,6 +35,11 @@ public interface ContentMapper {
             + "ORDER BY version DESC, apply_date DESC LIMIT 1")
     Map<String, Object> activeMessage(@Param("key") String key, @Param("lang") String lang);
 
+    @Select("SELECT msg_key, version, lang_code, title, content, apply_date FROM tb_sys_messages "
+            + "WHERE msg_key = #{key} AND lang_code = #{lang} AND is_deleted = 0 "
+            + "ORDER BY version DESC, apply_date DESC")
+    List<Map<String, Object>> messageVersions(@Param("key") String key, @Param("lang") String lang);
+
     @Select("SELECT library_name, version, license_type, homepage_url, used_scope, copyright_notice, license_text "
             + "FROM tb_licenses WHERE is_active = 1 ORDER BY library_name")
     List<Map<String, Object>> publicLicenses();

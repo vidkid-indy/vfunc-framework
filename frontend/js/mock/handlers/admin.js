@@ -173,6 +173,17 @@ export const admin = {
     return rows.map((r) => Object.assign(r, { roles: roles[r.user_id] || [] }));
   },
 
+  /** The terms/privacy/marketing agreement audit history of a user. */
+  async 'users.agreements'(db, { userId }, session) {
+    requireRole(session, ADMIN);
+    const id = text(userId);
+    if (!id) return [];
+    if (!db.one('SELECT 1 AS x FROM tb_users WHERE user_id = ?', [id])) {
+      throw new ApiError('NOT_FOUND', 'There is no such user.', 404);
+    }
+    return db.query('SELECT agree_id, user_id, agree_type, agree_yn, agree_version, agreed_at FROM tb_user_agreements WHERE user_id = ? ORDER BY agreed_at DESC, agree_id DESC', [id]);
+  },
+
   /** A new account (with a password the rules accept) or the data of an existing one; the roles are replaced. */
   async 'users.save'(db, p, session) {
     const user = requireRole(session, ADMIN);

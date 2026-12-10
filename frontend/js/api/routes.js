@@ -30,6 +30,7 @@ export const routes = {
   'users.delete': ['POST', '/users/delete'], // administrator
   'users.setStatus': ['POST', '/users/status'], // administrator
   'users.unlock': ['POST', '/users/unlock'], // administrator
+  'users.agreements': ['GET', '/users/agreements'], // administrator
   'menus.all': ['GET', '/menus'], // administrator
   'menus.save': ['POST', '/menus/save'], // administrator
   'menus.delete': ['POST', '/menus/delete'], // administrator
@@ -65,6 +66,7 @@ export const routes = {
   'config.public': ['GET', '/config/public'], // public
   'dictionary.byLang': ['GET', '/dictionary'], // public
   'sysmessages.active': ['GET', '/sysmessages/active'], // public
+  'sysmessages.versions': ['GET', '/sysmessages/versions'], // public
   'boards.latest': ['GET', '/boards/latest'], // public for notices and FAQ; the free board needs a sign-in
   'boards.popups': ['GET', '/boards/popups'],
   'boards.search': ['GET', '/boards'],

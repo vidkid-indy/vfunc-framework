@@ -127,8 +127,10 @@ test('settings, system messages and the dictionary: the values are checked, a ne
     out.taken = await code('sysmessages.save', { key: 'MSG_TERMS', version: '1.0', lang: 'en', title: 't', content: 'c', isNew: true });
     out.added = await code('sysmessages.save', { key: 'MSG_TERMS', version: '1.1', lang: 'en', title: 'Terms v1.1', content: 'New terms.', isNew: true });
     out.active = (await call('sysmessages.active', { key: 'MSG_TERMS', lang: 'en' })).version;
+    out.versions = (await call('sysmessages.versions', { key: 'MSG_TERMS', lang: 'en' })).map((v) => v.version).join(',');
     out.removedNew = await code('sysmessages.delete', { key: 'MSG_TERMS', version: '1.1', lang: 'en' });
     out.activeAgain = (await call('sysmessages.active', { key: 'MSG_TERMS', lang: 'en' })).version;
+    out.removedOld = await code('sysmessages.delete', { key: 'MSG_TERMS', version: '0.9', lang: 'en' });
     out.lastOne = await code('sysmessages.delete', { key: 'MSG_TERMS', version: '1.0', lang: 'en' });
     // The dictionary.
     out.badKey = await code('dictionary.save', { key: 'Bad Key', en: 'a', ko: 'b', isNew: true });
@@ -144,7 +146,7 @@ test('settings, system messages and the dictionary: the values are checked, a ne
   });
   assert.deepEqual(result, {
     badNumber: 'BAD_VALUE', outOfRange: 'BAD_VALUE', badBool: 'BAD_VALUE', badMessage: 'BAD_VALUE', badEmail: 'BAD_VALUE', unknownKey: 'NOT_FOUND', saved: 'ok', policy: 12,
-    badVersion: 'BAD_VALUE', badLang: 'BAD_VALUE', taken: 'DUPLICATE', added: 'ok', active: '1.1', removedNew: 'ok', activeAgain: '1.0', lastOne: 'IN_USE',
+    badVersion: 'BAD_VALUE', badLang: 'BAD_VALUE', taken: 'DUPLICATE', added: 'ok', active: '1.1', versions: '1.1,1.0,0.9', removedNew: 'ok', activeAgain: '1.0', removedOld: 'ok', lastOne: 'IN_USE',
     badKey: 'BAD_ID', noKo: 'REQUIRED', made: 'ok', dup: 'DUPLICATE', found: 'app.hello:Hello:안녕', byLang: '안녕', inUse: 'IN_USE', removed: 'ok', gone: 0
   });
 });
@@ -284,7 +286,7 @@ test('settings: every setting is listed, a row opens its dialog, a value out of 
 
 test('system messages and the dictionary: a version is added, the dictionary takes a text in two languages and refuses to lose a key a menu uses', async () => {
   await admin('System messages');
-  await rowCount(4);
+  await rowCount(8);
   await page.getByRole('button', { name: 'Add a version' }).click();
   await dialog().locator('input[name="key"]').fill('MSG_TERMS');
   await dialog().locator('input[name="version"]').fill('1.1');
@@ -292,7 +294,7 @@ test('system messages and the dictionary: a version is added, the dictionary tak
   await dialog().locator('textarea[name="content"]').fill('The new terms.');
   await dialog().getByRole('button', { name: 'Save' }).click();
   await toast('Saved.').first().waitFor();
-  await rowCount(5);
+  await rowCount(9);
   // A taken version is refused in the dialog.
   await page.getByRole('button', { name: 'Add a version' }).click();
   await dialog().locator('input[name="key"]').fill('MSG_TERMS');

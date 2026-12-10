@@ -228,7 +228,7 @@ test('menus: a folder and a screen are made, kept out of cycles and of the wrong
   });
   assert.deepEqual(result, {
     badId: 'BAD_ID', noName: 'REQUIRED', folderWithProgram: 'BAD_TYPE', screenWithout: 'REQUIRED', made: 'ok', taken: 'DUPLICATE', screen: 'ok', underScreen: 'BAD_PARENT',
-    noParent: 'NOT_FOUND', cycle: 'BAD_PARENT', names: { en: 'Reports', ko: '보고서' }, count: 26, seesNew: '["apitest"]', dictionary: 'API 시험',
+    noParent: 'NOT_FOUND', cycle: 'BAD_PARENT', names: { en: 'Reports', ko: '보고서' }, count: 27, seesNew: '["apitest"]', dictionary: 'API 시험',
     hasChildren: 'HAS_CHILDREN', moved: 1, top: 'ok', deleteScreen: 'ok', deleteFolder: 'ok', gone: false, deleteTwice: 'NOT_FOUND'
   });
 });
@@ -364,7 +364,7 @@ test('what a role may open: a role is chosen, its menus are checked in the tree 
 test('menus: the tree, the form of a menu, a new folder and a screen in it, the order, and the delete that waits for an empty folder', async () => {
   await admin('Menus');
   await page.waitForSelector('main [role="treeitem"]');
-  assert.equal(await page.locator('main [role="treeitem"]').count(), 24, 'every group is open');
+  assert.equal(await page.locator('main [role="treeitem"]').count(), 25, 'every group is open');
   await page.locator('main [role="tree"] >> text=Dashboard').click();
   await page.waitForSelector('main input[name="menuId"][readonly]');
   assert.equal(await page.locator('main input[name="menuId"]').inputValue(), 'dashboard');
@@ -375,7 +375,7 @@ test('menus: the tree, the form of a menu, a new folder and a screen in it, the 
   await page.locator('main input[name="nameEn"]').fill('Reports');
   await page.locator('main input[name="nameKo"]').fill('보고서');
   await page.getByRole('button', { name: 'Save' }).click();
-  await page.waitForFunction(() => document.querySelectorAll('main [role="treeitem"]').length === 25);
+  await page.waitForFunction(() => document.querySelectorAll('main [role="treeitem"]').length === 26);
   // A new screen inside it (the folder is chosen after saving).
   await page.getByRole('button', { name: 'New screen' }).click();
   await page.locator('main input[name="menuId"]').fill('apitest');
@@ -383,7 +383,7 @@ test('menus: the tree, the form of a menu, a new folder and a screen in it, the 
   await page.locator('main input[name="nameEn"]').fill('API test');
   await page.locator('main input[name="nameKo"]').fill('API 시험');
   await page.getByRole('button', { name: 'Save' }).click();
-  await page.waitForFunction(() => document.querySelectorAll('main [role="treeitem"]').length === 26);
+  await page.waitForFunction(() => document.querySelectorAll('main [role="treeitem"]').length === 27);
   // The folder holds the screen: it cannot be deleted before.
   await page.locator('main [role="tree"] >> text=Reports').click();
   await page.getByRole('button', { name: 'Delete' }).click();
@@ -392,11 +392,11 @@ test('menus: the tree, the form of a menu, a new folder and a screen in it, the 
   await page.locator('main [role="tree"] >> text=API test').click();
   await page.getByRole('button', { name: 'Delete' }).click();
   await dialog().getByRole('button', { name: 'Delete' }).click();
-  await page.waitForFunction(() => document.querySelectorAll('main [role="treeitem"]').length === 25);
+  await page.waitForFunction(() => document.querySelectorAll('main [role="treeitem"]').length === 26);
   await page.locator('main [role="tree"] >> text=Reports').click();
   await page.getByRole('button', { name: 'Up', exact: true }).click();
   await page.getByRole('button', { name: 'Delete' }).click();
   await dialog().getByRole('button', { name: 'Delete' }).click();
-  await page.waitForFunction(() => document.querySelectorAll('main [role="treeitem"]').length === 24);
+  await page.waitForFunction(() => document.querySelectorAll('main [role="treeitem"]').length === 25);
   assert.deepEqual(problems, []);
 });

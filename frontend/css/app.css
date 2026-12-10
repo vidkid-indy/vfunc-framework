@@ -38,7 +38,10 @@ body {
 }
 
 .sf-message { margin-block: 0; white-space: pre-wrap; }
-.sf-message__meta { margin-block: 0 var(--vf-space-2); font-size: var(--vf-font-size-sm); color: var(--vf-color-text-muted); }
+.sf-message__bar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--vf-space-2); }
+.sf-message__bar .vf-field,
+.sf-message__bar .vf-select { inline-size: auto; }
+.sf-message__meta { margin-block: 0; font-size: var(--vf-font-size-sm); color: var(--vf-color-text-muted); }
 .sf-timer { margin: 0; font-size: var(--vf-font-size-sm); color: var(--vf-color-text-muted); font-variant-numeric: tabular-nums; }
 .sf-fieldset { display: grid; gap: var(--vf-space-1); margin: 0; padding: var(--vf-space-3); border: 1px solid var(--vf-color-border); border-radius: var(--vf-radius-md); }
 
@@ -152,4 +155,26 @@ body {
 }
 .v-app__sidebar {
   overflow-y: auto;
+}
+
+/* Signed-in shell footer layout (upstream UP-006). */
+.v-app__footer {
+  background: var(--vf-color-surface);
+}
+.sf-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--vf-space-2) var(--vf-space-4);
+}
+.sf-footer__copy {
+  font-size: var(--vf-font-size-sm);
+  color: var(--vf-color-text-muted);
+}
+.sf-footer__links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--vf-space-2);
 }

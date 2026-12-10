@@ -207,8 +207,12 @@ INSERT INTO tb_config (config_key, config_value, description) VALUES
   ('PRIVACY_OFFICER_EMAIL', 'privacy@example.test', 'Who answers privacy questions.');
 
 INSERT INTO tb_sys_messages (msg_key, version, lang_code, title, content, apply_date, created_at) VALUES
+  ('MSG_TERMS', '0.9', 'en', 'Terms of use', 'Previous sample terms (v0.9) effective prior to the v1.0 revision. Replace them with your own.', '2026-06-01', '2026-06-01 09:00:00'),
+  ('MSG_TERMS', '0.9', 'ko', '이용약관', 'v1.0 개정 이전의 데모용 과거 이용약관(v0.9) 예시입니다. 서비스에 맞게 바꿔 쓰세요.', '2026-06-01', '2026-06-01 09:00:00'),
   ('MSG_TERMS', '1.0', 'en', 'Terms of use', 'These are sample terms for the SimpleFrontend01 demo. Replace them with your own.', '2026-11-01', '2026-11-12 09:00:00'),
   ('MSG_TERMS', '1.0', 'ko', '이용약관', 'SimpleFrontend01 데모용 약관 예시입니다. 서비스에 맞게 바꿔 쓰세요.', '2026-11-01', '2026-11-12 09:00:00'),
+  ('MSG_PRIVACY', '0.9', 'en', 'Privacy policy', 'Previous sample privacy policy (v0.9) effective prior to the v1.0 revision. Replace it with your own.', '2026-06-01', '2026-06-01 09:00:00'),
+  ('MSG_PRIVACY', '0.9', 'ko', '개인정보 처리방침', 'v1.0 개정 이전의 데모용 과거 개인정보 처리방침(v0.9) 예시입니다. 서비스에 맞게 바꿔 쓰세요.', '2026-06-01', '2026-06-01 09:00:00'),
   ('MSG_PRIVACY', '1.0', 'en', 'Privacy policy', 'This is a sample privacy policy for the demo. Replace it with your own.', '2026-11-01', '2026-11-12 09:00:00'),
   ('MSG_PRIVACY', '1.0', 'ko', '개인정보 처리방침', '데모용 개인정보 처리방침 예시입니다. 서비스에 맞게 바꿔 쓰세요.', '2026-11-01', '2026-11-12 09:00:00');
 

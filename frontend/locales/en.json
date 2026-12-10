@@ -6,7 +6,9 @@
     "logout": "Sign out",
     "user": "{name} ({role})",
     "ready": "The mock server is ready: {count} tables.",
-    "profile": "My page"
+    "profile": "My page",
+    "settings": "Settings",
+    "copyright": "© 2026 vfunc-framework"
   },
   "theme": {
     "indigo": "Indigo SaaS",
@@ -64,6 +66,14 @@
     },
     "licenses": "Open source licenses",
     "privacyOfficer": "Privacy questions: {email}"
+  },
+  "sysmsgView": {
+    "version": "Version",
+    "latest": "Latest",
+    "older": "< Previous version",
+    "newer": "Next version >",
+    "effectiveDate": "Effective {date}",
+    "retention": "Consent date and applied version are stored as audit records in accordance with applicable privacy laws."
   },
   "register": {
     "title": "Create an account",
@@ -250,7 +260,20 @@
     "email": "E-mail",
     "unassigned": "Available",
     "assigned": "Given",
-    "deleteHint": "The accounts and their agreements are deleted."
+    "deleteHint": "The accounts and their agreements are deleted.",
+    "agreements": "Agreements",
+    "agreementsTitle": "Agreement history · {id}",
+    "agreementsLead": "Recorded consent history for {name} ({id}).",
+    "agreeTypeLabel": "Item",
+    "agreeStatus": "Agreed",
+    "agreeVersion": "Version",
+    "agreedAt": "Agreed at",
+    "agreeType": {
+      "TERMS": "Terms of use",
+      "PRIVACY": "Privacy policy",
+      "MARKETING": "Marketing notifications",
+      "MARKETING_NIGHT": "Nighttime notifications"
+    }
   },
   "rolemenu": {
     "roles": "Roles",

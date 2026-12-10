@@ -10,6 +10,7 @@ import { notify } from '../common/notify.js';
 import { describe } from '../common/errors.js';
 import { confirmAction } from '../common/confirm.js';
 import { editRecord } from '../dialogs/RecordForm.js';
+import { showUserAgreements } from '../dialogs/AgreementsBody.js';
 
 const STATUSES = ['ACTIVE', 'PENDING', 'DORMANT', 'WITHDRAWN'];
 const statusName = (status) => label('code.user_status.' + String(status).toLowerCase());
@@ -30,6 +31,7 @@ export class UserManageForm extends vf.VSearchGridForm {
     this.bar = new vf.VToolbar({ items: [
       { key: 'add', label: vf.t('users.add'), variant: 'primary', busy: false, onClick: () => this.edit(true) },
       { key: 'edit', label: vf.t('common.edit'), disabled: true, busy: false, onClick: () => this.edit(false) },
+      { key: 'agreements', label: vf.t('users.agreements'), disabled: true, onClick: () => this.showAgreements() },
       { key: 'approve', label: vf.t('users.approve'), disabled: true, onClick: () => this.setStatus('ACTIVE') },
       { key: 'unlock', label: vf.t('users.unlock'), disabled: true, onClick: () => this.unlock() },
       { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, busy: false, onClick: () => this.removeRows() }
@@ -67,6 +69,7 @@ export class UserManageForm extends vf.VSearchGridForm {
   follow() {
     const chosen = this.grid.getSelection();
     this.bar.setDisabled('edit', chosen.length !== 1);
+    this.bar.setDisabled('agreements', chosen.length !== 1);
     this.bar.setDisabled('approve', !chosen.some((u) => u.status !== 'ACTIVE'));
     this.bar.setDisabled('unlock', !chosen.some((u) => u.locked_until));
     this.bar.setDisabled('del', chosen.length === 0);
@@ -76,6 +79,11 @@ export class UserManageForm extends vf.VSearchGridForm {
     this.grid.clearSelection();
     await this.refreshGrid();
     this.follow();
+  }
+
+  async showAgreements() {
+    const user = this.grid.getSelection()[0];
+    if (user) await showUserAgreements(user);
   }
 
   async edit(isNew) {

@@ -29,7 +29,31 @@ import { DbMigrationForm } from '../forms/DbMigrationForm.js';
 import { AccessLogForm } from '../forms/AccessLogForm.js';
 import { MenuLogForm } from '../forms/MenuLogForm.js';
 import { editProfile } from '../dialogs/ProfileBody.js';
+import { showSysMessage } from '../dialogs/SysMessageBody.js';
+import { showLicenses } from '../dialogs/LicenseNoticeBody.js';
 import { placeholderFor, NotFoundForm, DeniedForm } from '../forms/PlaceholderForm.js';
+
+/** Persistent footer inside the signed-in shell: copyright + Terms / Privacy / Open Source Licenses. */
+class ShellFooter extends vf.VClass {
+  makeControls() {
+    this.terms = new vf.VButton({ label: vf.t('login.terms'), variant: 'ghost', size: 'sm' });
+    this.privacy = new vf.VButton({ label: vf.t('login.privacy'), variant: 'ghost', size: 'sm' });
+    this.licenses = new vf.VButton({ label: vf.t('login.licenses'), variant: 'ghost', size: 'sm' });
+    this.terms.on('click', () => showSysMessage('terms', vf.t('login.terms')));
+    this.privacy.on('click', () => showSysMessage('privacy', vf.t('login.privacy')));
+    this.licenses.on('click', () => showLicenses());
+    this.add(this.terms, 'terms');
+    this.add(this.privacy, 'privacy');
+    this.add(this.licenses, 'licenses');
+  }
+
+  template() {
+    return vf.html`<div class="sf-footer" data-ref="shellFooter">
+      <span class="sf-footer__copy">${vf.t('app.copyright')}</span>
+      <div class="sf-footer__links">${this.slot('terms')}${this.slot('privacy')}${this.slot('licenses')}</div>
+    </div>`;
+  }
+}
 
 /** The screens built so far, by the class name of tb_menus.program_id. */
 const BUILT = { DashboardForm, CodeManageForm, UserManageForm, RoleManageForm, RoleMenuMapForm, MenuManageForm, NoticeForm, BoardForm, FaqForm, QnaForm,
@@ -106,6 +130,13 @@ export class SfApplication extends vf.VApplication {
     this.add(this.theme, 'header');
     this.add(this.language, 'header');
     this.add(this.profile, 'header');
+    if (user.roles.indexOf('R_ADMIN') >= 0 && this.allowed && this.allowed['/settings']) {
+      this.quickSettings = new vf.VButton({ label: vf.t('app.settings'), variant: 'ghost' });
+      this.quickSettings.on('click', () => this.router.go('/settings'));
+      this.add(this.quickSettings, 'header');
+    }
     this.add(this.logout, 'header');
+    this.shellFooter = new ShellFooter();
+    this.add(this.shellFooter, 'footer');
   }
 }

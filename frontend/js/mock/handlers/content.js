@@ -61,6 +61,15 @@ export const content = {
     return row;
   },
 
+  /** All active versions of a system message in a language (newest first), with English fallback. Public. */
+  async 'sysmessages.versions'(db, { key, lang }) {
+    const k = String(key || '');
+    const l = String(lang || 'en');
+    const rows = db.query('SELECT msg_key, version, lang_code, title, content, apply_date FROM tb_sys_messages WHERE msg_key = ? AND lang_code = ? AND is_deleted = 0 ORDER BY version DESC, apply_date DESC', [k, l]);
+    if (rows.length || l === 'en') return rows;
+    return db.query('SELECT msg_key, version, lang_code, title, content, apply_date FROM tb_sys_messages WHERE msg_key = ? AND lang_code = ? AND is_deleted = 0 ORDER BY version DESC, apply_date DESC', [k, 'en']);
+  },
+
   /** The newest posts of a kind: notices and FAQ are public (the login page), the free board needs a sign-in, the secret ones are left out. */
   async 'boards.latest'(db, { type, limit }, session) {
     const kind = String(type);

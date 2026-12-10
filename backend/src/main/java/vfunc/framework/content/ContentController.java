@@ -81,6 +81,19 @@ public class ContentController {
         return row;
     }
 
+    /** All active versions of a system message in a language (newest first), or English fallback. */
+    @GetMapping("/api/sysmessages/versions")
+    public List<Map<String, Object>> messageVersions(@RequestParam(name = "key", required = false) String key,
+                                                     @RequestParam(name = "lang", required = false) String lang) {
+        String k = shortText(key, "", 100);
+        String l = shortText(lang, "en", 10);
+        List<Map<String, Object>> rows = content.messageVersions(k, l);
+        if (rows.isEmpty() && !"en".equals(l)) {
+            rows = content.messageVersions(k, "en");
+        }
+        return Dates.plain(rows);
+    }
+
     @GetMapping("/api/licenses/public")
     public List<Map<String, Object>> publicLicenses() {
         return content.publicLicenses();

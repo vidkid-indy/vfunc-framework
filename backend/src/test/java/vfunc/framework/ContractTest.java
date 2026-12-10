@@ -39,7 +39,7 @@ class ContractTest {
     @Test
     void theTableListsTheCallsOfTheFrontEnd() throws Exception {
         Map<String, String[]> routes = routes();
-        assertEquals(71, routes.size(), "routes.js should list 71 calls");
+        assertEquals(73, routes.size(), "routes.js should list 73 calls");
         assertEquals(routes.size(), Calls.ALL.size(), "the table has a different number of calls");
         for (Calls.Call call : Calls.ALL) {
             String[] row = routes.get(call.name());
@@ -71,9 +71,9 @@ class ContractTest {
     @Test
     void theCountsPerAccessLevelAreWhatWeReviewed() {
         // A change of these numbers means a call became more or less open: review it on purpose.
-        assertEquals(11, Calls.withAccess(Calls.Access.PUBLIC).size());
+        assertEquals(12, Calls.withAccess(Calls.Access.PUBLIC).size());
         assertEquals(5, Calls.withAccess(Calls.Access.ADMIN_OR_DEV).size());
-        assertEquals(36, Calls.withAccess(Calls.Access.ADMIN).size());
+        assertEquals(37, Calls.withAccess(Calls.Access.ADMIN).size());
         assertEquals(19, Calls.withAccess(Calls.Access.USER).size());
     }
 

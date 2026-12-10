@@ -172,3 +172,44 @@ test('my page: the name changes in the header, a mismatch and a wrong current pa
   await signIn('user', 'Brand!2345a');
   assert.deepEqual(problems, []);
 });
+
+test('pilot baseline features: version history in terms/privacy, signed-in shell footer, quick settings, and user agreement history', async () => {
+  // 1. Version history navigation on Terms of use (v1.0 -> v0.9 -> v1.0).
+  await page.getByRole('button', { name: 'Terms of use' }).click();
+  await dialog().locator('[data-ref="versionBar"]').waitFor();
+  assert.match(await dialog().locator('[data-ref="versionMeta"]').innerText(), /v1\.0/);
+  await dialog().getByRole('button', { name: '< Previous version' }).click();
+  assert.match(await dialog().locator('[data-ref="versionMeta"]').innerText(), /v0\.9/);
+  assert.match(await dialog().locator('.sf-message').innerText(), /v0\.9/);
+  await dialog().getByRole('button', { name: 'Next version >' }).click();
+  assert.match(await dialog().locator('[data-ref="versionMeta"]').innerText(), /v1\.0/);
+  await dialog().getByRole('button', { name: 'Close', exact: true }).last().click();
+  await page.waitForSelector('[role="dialog"]', { state: 'detached' });
+
+  // 2. Signed-in shell footer & GNB quick Settings shortcut for administrator.
+  await signIn('admin', 'Admin!2345');
+  const footer = page.locator('[data-ref="shellFooter"]');
+  await footer.waitFor();
+  await footer.getByRole('button', { name: 'Open source licenses' }).click();
+  await dialog().locator('.vf-accordion__trigger').first().waitFor();
+  await dialog().getByRole('button', { name: 'Close', exact: true }).last().click();
+  await page.waitForSelector('[role="dialog"]', { state: 'detached' });
+
+  // 3. Quick Settings button in GNB header.
+  await page.locator('.v-app__header-end').getByRole('button', { name: 'Settings' }).click();
+  await page.waitForSelector('.v-app__main:has-text("Settings")');
+
+  // 4. User agreement audit history modal in Users screen.
+  await page.locator('.v-app__sidebar').getByRole('link', { name: 'Users' }).click();
+  await page.waitForSelector('tbody tr:has-text("Una User")');
+  await page.locator('tbody tr:has-text("Una User") input[type="checkbox"]').check();
+  await page.getByRole('button', { name: 'Agreements' }).click();
+  await dialog().locator('[data-ref="agreementsUser"]').waitFor();
+  const body = await dialog().innerText();
+  assert.match(body, /Terms of use/);
+  assert.match(body, /Privacy policy/);
+  assert.match(body, /v1\.0/);
+  await dialog().getByRole('button', { name: 'Close', exact: true }).last().click();
+  await page.waitForSelector('[role="dialog"]', { state: 'detached' });
+  assert.deepEqual(problems, []);
+});

@@ -153,6 +153,12 @@ public class AdminController {
         return admin.unlock(body(p), admin(), ip(http));
     }
 
+    @GetMapping("/api/users/agreements")
+    public List<Map<String, Object>> userAgreements(@RequestParam(name = "userId", required = false) String userId) {
+        admin();
+        return admin.userAgreements(userId);
+    }
+
     // --- menus -----------------------------------------------------------------------------------
 
     @GetMapping("/api/menus")

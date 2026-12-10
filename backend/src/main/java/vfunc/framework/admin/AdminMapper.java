@@ -117,6 +117,10 @@ public interface AdminMapper {
     @Delete("DELETE FROM tb_user_agreements WHERE user_id = #{id}")
     void deleteUserAgreements(@Param("id") String id);
 
+    @Select("SELECT agree_id, user_id, agree_type, agree_yn, agree_version, agreed_at "
+            + "FROM tb_user_agreements WHERE user_id = #{id} ORDER BY agreed_at DESC, agree_id DESC")
+    List<Map<String, Object>> userAgreements(@Param("id") String id);
+
     @Delete("DELETE FROM tb_users WHERE user_id = #{id}")
     void deleteUser(@Param("id") String id);
 

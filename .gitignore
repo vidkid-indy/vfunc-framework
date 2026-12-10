@@ -15,6 +15,7 @@ backend/bin/
 # Environment and secrets — never commit (CLAUDE.md rule 25)
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 

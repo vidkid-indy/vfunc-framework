@@ -98,3 +98,8 @@ body {
 
 /* The text of a license: as it was written. */
 .sf-license { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--vf-font-size-sm); max-block-size: 16rem; overflow: auto; }
+
+/* Align search bar buttons to the bottom of top-labeled inputs/selects across all VSearch*Form screens. */
+.v-layout-form__area[data-ref="search"] .v-box {
+  align-items: flex-end;
+}

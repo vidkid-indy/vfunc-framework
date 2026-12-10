@@ -103,3 +103,12 @@ body {
 .v-layout-form__area[data-ref="search"] .v-box {
   align-items: flex-end;
 }
+
+/* Give VTree the same surface, border and radius as VGrid/.vf-table (upstream UP-002). */
+.v-layout-form .vf-tree,
+[role="dialog"] .vf-tree {
+  padding: var(--vf-space-2);
+  background: var(--vf-color-surface);
+  border: 1px solid var(--vf-color-border);
+  border-radius: var(--vf-radius-md);
+}

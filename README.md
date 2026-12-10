@@ -10,6 +10,19 @@ A full-stack admin and business web application framework built with **vfunc.js*
 
 ---
 
+## Start with AI in 4 Steps
+
+1. **Clone (or download Release ZIP)**: `git clone https://github.com/vidkid-indy/vfunc-framework.git`
+2. **Open the folder** in your IDE (Claude Code, Antigravity, Cursor, Codex, …).
+3. **Start a new AI session** in the repository root.
+4. **Type one sentence**:
+   ```text
+   START_HERE.md를 읽고 시작해줘
+   ```
+   *(or simply `시작해 볼까?`)* — the agent reads [START_HERE.md](START_HERE.md), [CLAUDE.md](CLAUDE.md), and [docs/ai-prompts/](docs/ai-prompts/README.md) to guide you through **Stage 0 (Business Plan) → Stage 1 (VUI-Spec) → Stage 2 (Frontend + Mock) → Stage 3 (Backend)**.
+
+---
+
 ## Highlights
 
 - **No-Build Vanilla JS Frontend (`frontend/`)**: Pure ES modules running on vendored `vfunc` 1.4.0 + `vfunc-class` 0.8.0 (`frontend/vendor/vfunc/`). Zero bundler, zero external CDN requests, strict CSP, and design-token separation (`var(--vf-*)`).

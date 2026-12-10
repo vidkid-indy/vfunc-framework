@@ -16,6 +16,8 @@ Claude Code 이외의 AI 에이전트를 위한 진입점입니다. 규칙 정�
 
 ## Where to look / 어디서 찾아볼지
 
+- Onboarding → `START_HERE.md` (when the user says "시작해 볼까?" or asks how to start)
+- AI Prompt Kit → `docs/ai-prompts/README.md` (Stage 0 → 1 → 2 → 3 + cheatsheets)
 - Rules → `CLAUDE.md`
 - UI Specs → `docs/vui-specs/README.md`, `docs/vui-specs/SCHEMA.md`
 - Frontend → `frontend/README.md` · Backend → `backend/README.md`

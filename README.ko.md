@@ -10,6 +10,19 @@
 
 ---
 
+## 4단계로 AI와 함께 시작하기
+
+1. **저장소 클론 (또는 릴리스 ZIP 다운로드)**: `git clone https://github.com/vidkid-indy/vfunc-framework.git`
+2. **폴더 열기**: 작업할 IDE(Claude Code, Antigravity, Cursor, Codex 등)에서 저장소 루트 폴더를 엽니다.
+3. **AI 새 세션 시작**: 코딩 에이전트 새 대화를 엽니다.
+4. **딱 한 문장 입력**:
+   ```text
+   시작해 볼까?
+   ```
+   *(더 명확하게 지정하려면 `START_HERE.md를 읽고 시작해줘`)* — 에이전트가 [START_HERE.md](START_HERE.md), [CLAUDE.md](CLAUDE.md), [docs/ai-prompts/](docs/ai-prompts/README.md)를 읽고 **Stage 0(업무기획·상세설계) → Stage 1(VUI-Spec) → Stage 2(프론트·목업 선행) → Stage 3(백엔드 실연동)** 중 원하는 경로로 바로 안내합니다.
+
+---
+
 ## 주요 특징
 
 - **노빌드 Vanilla JS 프론트엔드 (`frontend/`)**: `vfunc` 1.4.0 + `vfunc-class` 0.8.0(`frontend/vendor/vfunc/`) 기반 순수 ES 모듈. 번들러 없음, 외부 CDN 요청 0, 엄격한 CSP, `var(--vf-*)` 디자인 토큰 분리.

@@ -2,10 +2,18 @@
   "app": {
     "title": "vfunc-framework",
     "language": "언어",
+    "theme": "테마",
     "logout": "로그아웃",
     "user": "{name} ({role})",
     "ready": "모의 서버가 준비되었습니다. 테이블 {count}개.",
     "profile": "마이페이지"
+  },
+  "theme": {
+    "indigo": "인디고 SaaS",
+    "emerald": "에메랄드",
+    "amber": "웜 앰버",
+    "midnight": "미드나잇 다크",
+    "classic": "클래식 미니멀"
   },
   "role": {
     "R_ADMIN": "관리자",

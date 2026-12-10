@@ -2,10 +2,18 @@
   "app": {
     "title": "vfunc-framework",
     "language": "Language",
+    "theme": "Theme",
     "logout": "Sign out",
     "user": "{name} ({role})",
     "ready": "The mock server is ready: {count} tables.",
     "profile": "My page"
+  },
+  "theme": {
+    "indigo": "Indigo SaaS",
+    "emerald": "Emerald",
+    "amber": "Warm Amber",
+    "midnight": "Midnight Dark",
+    "classic": "Classic Minimal"
   },
   "role": {
     "R_ADMIN": "Administrator",

@@ -5,6 +5,7 @@
 // Signing out or changing the language builds the page again, so every text follows the language.
 
 import { setupI18n } from './i18n.js';
+import { initTheme } from './theme.js';
 import { call, ApiError } from './api/client.js';
 import { LoginPage } from './forms/LoginPage.js';
 import { SfApplication } from './app/SfApplication.js';
@@ -40,6 +41,7 @@ async function showApp(user, fresh) {
 }
 
 async function start() {
+  initTheme();
   await setupI18n(); // the texts are there before anything asks for one
   try {
     await showApp(await call('auth.me'), false);

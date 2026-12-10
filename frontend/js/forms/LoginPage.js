@@ -8,6 +8,7 @@ import { call, ApiError } from '../api/client.js';
 import { config } from '../config.js';
 import { DEMO_ACCOUNTS } from '../demo.js';
 import { LOCALES, changeLocale } from '../i18n.js';
+import { currentTheme, applyTheme, themeOptions } from '../theme.js';
 import { register } from '../dialogs/RegisterBody.js';
 import { forgotPassword } from '../dialogs/ForgotBody.js';
 import { showSysMessage } from '../dialogs/SysMessageBody.js';
@@ -44,15 +45,17 @@ export class LoginPage extends vf.VClass {
     this.terms = new vf.VButton({ label: vf.t('login.terms'), variant: 'ghost', size: 'sm' });
     this.privacy = new vf.VButton({ label: vf.t('login.privacy'), variant: 'ghost', size: 'sm' });
     this.licenses = new vf.VButton({ label: vf.t('login.licenses'), variant: 'ghost', size: 'sm' });
+    this.theme = new vf.VSelect({ ariaLabel: vf.t('app.theme'), options: themeOptions(), value: currentTheme(), size: 'sm' });
     this.language = new vf.VSelectButton({ ariaLabel: vf.t('app.language'), options: LOCALES, value: vf.i18n.locale() });
     this.terms.on('click', () => showSysMessage('terms', vf.t('login.terms')));
     this.privacy.on('click', () => showSysMessage('privacy', vf.t('login.privacy')));
     this.licenses.on('click', () => showLicenses());
+    this.theme.on('change', (e) => applyTheme(e.data.value));
     this.language.on('change', async (e) => {
       await changeLocale(e.data.value);
       this.props.relocalize();
     });
-    ['login', 'terms', 'privacy', 'licenses', 'language'].forEach((key) => this.add(this[key], key));
+    ['login', 'terms', 'privacy', 'licenses', 'theme', 'language'].forEach((key) => this.add(this[key], key));
     if (config.mode === 'mock') {
       this.demo = DEMO_ACCOUNTS.map((account) => {
         const button = new vf.VButton({ label: account.userId + ' · ' + vf.t('role.' + account.role), size: 'sm' });
@@ -76,7 +79,7 @@ export class LoginPage extends vf.VClass {
       ? vf.html`<ul class="sf-login__list">${rows.map((r) => vf.html`<li>${r.title}</li>`)}</ul>`
       : vf.html`<p class="sf-login__none">${vf.t('common.none')}</p>`);
     return vf.html`<div class="sf-login">
-      <header class="sf-login__header"><h1 class="sf-login__title">${vf.t('app.title')}</h1>${this.slot('language')}</header>
+      <header class="sf-login__header"><h1 class="sf-login__title">${vf.t('app.title')}</h1><div class="sf-login__tools">${this.slot('theme')}${this.slot('language')}</div></header>
       <div class="sf-login__body">
         <div class="sf-login__card">
           ${this.slot('login')}

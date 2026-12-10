@@ -6,6 +6,7 @@
 // refuses the data of any screen the user may not open (rule 20).
 
 import { changeLocale, LOCALES, label } from '../i18n.js';
+import { currentTheme, applyTheme, themeOptions } from '../theme.js';
 import { call } from '../api/client.js';
 import { DashboardForm } from '../forms/DashboardForm.js';
 import { CodeManageForm } from '../forms/CodeManageForm.js';
@@ -90,9 +91,11 @@ export class SfApplication extends vf.VApplication {
     const { user, handlers } = this.props;
     const roles = user.roles.map((r) => vf.t('role.' + r)).join(', ');
     this.who = new vf.VBadge({ label: vf.t('app.user', { name: user.name, role: roles }), variant: 'info' });
+    this.theme = new vf.VSelect({ ariaLabel: vf.t('app.theme'), options: themeOptions(), value: currentTheme(), size: 'sm' });
     this.language = new vf.VSelectButton({ ariaLabel: vf.t('app.language'), options: LOCALES, value: vf.i18n.locale() });
     this.profile = new vf.VButton({ label: vf.t('app.profile'), variant: 'ghost' });
     this.logout = new vf.VButton({ label: vf.t('app.logout'), variant: 'ghost' });
+    this.theme.on('change', (e) => applyTheme(e.data.value));
     this.language.on('change', async (e) => {
       await changeLocale(e.data.value);
       handlers.relocalize();
@@ -100,6 +103,7 @@ export class SfApplication extends vf.VApplication {
     this.profile.on('click', async () => { if (await editProfile(user)) handlers.refresh(); });
     this.logout.on('click', () => handlers.logout());
     this.add(this.who, 'header');
+    this.add(this.theme, 'header');
     this.add(this.language, 'header');
     this.add(this.profile, 'header');
     this.add(this.logout, 'header');

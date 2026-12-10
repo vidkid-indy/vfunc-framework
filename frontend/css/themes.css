@@ -1,0 +1,139 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Switchable design themes for vfunc-framework (Rule 21: raw colors live only inside custom properties).
+   Selected via <html data-vf-theme="indigo | emerald | amber | midnight | classic">. */
+
+:root[data-vf-theme="indigo"] {
+  color-scheme: light;
+  --vf-color-primary: #4f46e5;
+  --vf-color-primary-hover: #4338ca;
+  --vf-color-primary-active: #3730a3;
+  --vf-color-primary-soft: #eef2ff;
+  --vf-color-on-primary: #ffffff;
+  --vf-color-info: #4f46e5;
+  --vf-color-info-soft: #eef2ff;
+  --vf-color-info-text: #3730a3;
+  --vf-color-bg: #f1f5f9;
+  --vf-color-surface: #ffffff;
+  --vf-color-surface-muted: #f8fafc;
+  --vf-color-text: #0f172a;
+  --vf-color-text-muted: #475569;
+  --vf-color-border: #e2e8f0;
+  --vf-color-border-strong: #cbd5e1;
+  --vf-color-focus: #6366f1;
+  --vf-focus-ring: 0 0 0 3px rgba(99, 102, 241, 0.32);
+  --vf-radius-sm: 6px;
+  --vf-radius-md: 10px;
+  --vf-radius-lg: 14px;
+  --vf-shadow-1: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --vf-shadow-2: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+  --vf-chart-1: #4f46e5;
+  --vf-chart-2: #0891b2;
+  --vf-chart-3: #059669;
+  --vf-chart-4: #d97706;
+}
+
+:root[data-vf-theme="emerald"] {
+  color-scheme: light;
+  --vf-color-primary: #047857;
+  --vf-color-primary-hover: #065f46;
+  --vf-color-primary-active: #064e3b;
+  --vf-color-primary-soft: #ecfdf5;
+  --vf-color-on-primary: #ffffff;
+  --vf-color-info: #047857;
+  --vf-color-info-soft: #ecfdf5;
+  --vf-color-info-text: #065f46;
+  --vf-color-bg: #f0f7f4;
+  --vf-color-surface: #ffffff;
+  --vf-color-surface-muted: #f4faf7;
+  --vf-color-text: #0f241d;
+  --vf-color-text-muted: #3f5d52;
+  --vf-color-border: #d1e7dd;
+  --vf-color-border-strong: #a7d5c2;
+  --vf-color-focus: #10b981;
+  --vf-focus-ring: 0 0 0 3px rgba(16, 185, 129, 0.32);
+  --vf-radius-sm: 6px;
+  --vf-radius-md: 10px;
+  --vf-radius-lg: 14px;
+  --vf-shadow-1: 0 1px 3px rgba(6, 78, 59, 0.06);
+  --vf-shadow-2: 0 10px 25px -5px rgba(6, 78, 59, 0.09);
+  --vf-chart-1: #047857;
+  --vf-chart-2: #0284c7;
+  --vf-chart-3: #d97706;
+  --vf-chart-4: #7c3aed;
+}
+
+:root[data-vf-theme="amber"] {
+  color-scheme: light;
+  --vf-color-primary: #b45309;
+  --vf-color-primary-hover: #92400e;
+  --vf-color-primary-active: #78350f;
+  --vf-color-primary-soft: #fef3c7;
+  --vf-color-on-primary: #ffffff;
+  --vf-color-info: #b45309;
+  --vf-color-info-soft: #fffbeb;
+  --vf-color-info-text: #92400e;
+  --vf-color-bg: #f7f4ef;
+  --vf-color-surface: #ffffff;
+  --vf-color-surface-muted: #faf7f2;
+  --vf-color-text: #1c1917;
+  --vf-color-text-muted: #57534e;
+  --vf-color-border: #e7e2d9;
+  --vf-color-border-strong: #d6cec0;
+  --vf-color-focus: #d97706;
+  --vf-focus-ring: 0 0 0 3px rgba(217, 119, 6, 0.32);
+  --vf-radius-sm: 6px;
+  --vf-radius-md: 10px;
+  --vf-radius-lg: 14px;
+  --vf-shadow-1: 0 1px 3px rgba(28, 25, 23, 0.06);
+  --vf-shadow-2: 0 10px 25px -5px rgba(28, 25, 23, 0.09);
+  --vf-chart-1: #b45309;
+  --vf-chart-2: #0f766e;
+  --vf-chart-3: #4f46e5;
+  --vf-chart-4: #be123c;
+}
+
+:root[data-vf-theme="midnight"] {
+  color-scheme: dark;
+  --vf-color-primary: #38bdf8;
+  --vf-color-primary-hover: #7dd3fc;
+  --vf-color-primary-active: #0ea5e9;
+  --vf-color-primary-soft: #0c2340;
+  --vf-color-on-primary: #082f49;
+  --vf-color-success: #34d399;
+  --vf-color-success-soft: #06281e;
+  --vf-color-success-text: #6ee7b7;
+  --vf-color-warning: #fbbf24;
+  --vf-color-warning-soft: #2c1f05;
+  --vf-color-warning-text: #fde68a;
+  --vf-color-danger: #f87171;
+  --vf-color-danger-soft: #311014;
+  --vf-color-danger-text: #fca5a5;
+  --vf-color-info: #38bdf8;
+  --vf-color-info-soft: #0c2340;
+  --vf-color-info-text: #7dd3fc;
+  --vf-color-bg: #0b1120;
+  --vf-color-surface: #111827;
+  --vf-color-surface-muted: #1e293b;
+  --vf-color-overlay: rgba(2, 6, 23, 0.72);
+  --vf-color-text: #f1f5f9;
+  --vf-color-text-muted: #94a3b8;
+  --vf-color-text-disabled: #64748b;
+  --vf-color-text-inverse: #082f49;
+  --vf-color-border: #1e293b;
+  --vf-color-border-strong: #334155;
+  --vf-color-focus: #38bdf8;
+  --vf-focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.35);
+  --vf-radius-sm: 6px;
+  --vf-radius-md: 10px;
+  --vf-radius-lg: 14px;
+  --vf-shadow-1: 0 1px 3px rgba(2, 6, 23, 0.45);
+  --vf-shadow-2: 0 12px 28px -6px rgba(2, 6, 23, 0.6);
+  --vf-chart-1: #38bdf8;
+  --vf-chart-2: #34d399;
+  --vf-chart-3: #fbbf24;
+  --vf-chart-4: #a78bfa;
+}
+
+:root[data-vf-theme="classic"] {
+  color-scheme: light;
+}

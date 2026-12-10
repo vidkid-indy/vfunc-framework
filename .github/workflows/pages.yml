@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: Apache-2.0
+# Deploys site/ (homepage) + frontend/ (live mock-server demo under /demo/) to GitHub Pages.
+# Enable once in repository Settings -> Pages -> Source: GitHub Actions.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'frontend/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Assemble site and live demo
+        run: |
+          mkdir -p _site/demo
+          cp -r site/* _site/
+          cp frontend/index.html frontend/version.json _site/demo/
+          cp -r frontend/css frontend/js frontend/locales frontend/vendor _site/demo/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

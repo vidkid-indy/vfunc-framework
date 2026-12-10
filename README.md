@@ -5,6 +5,7 @@
 A full-stack admin and business web application framework built with **vfunc.js** (layer 1–3, no-build Vanilla JS) on the front end and **Spring Boot 4 + MyBatis + Flyway** on the back end, driven by screen-level UI specifications (`docs/vui-specs/`).
 
 - **Version**: `0.5.1`
+- **Homepage & Live Demo**: https://vidkid-indy.github.io/vfunc-framework/ (Live Demo: https://vidkid-indy.github.io/vfunc-framework/demo/)
 - **License**: Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE), [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md))
 - **Repository**: https://github.com/vidkid-indy/vfunc-framework
 

@@ -5,6 +5,7 @@
 **vfunc.js**(layer 1–3, 노빌드 Vanilla JS) 프론트엔드와 **Spring Boot 4 + MyBatis + Flyway** 백엔드로 구성된 풀스택 관리자·업무 웹 애플리케이션 프레임워크입니다. 화면별 UI 스펙(`docs/vui-specs/`)을 단일 원본으로 프론트엔드와 백엔드를 일관되게 개발·고도화합니다.
 
 - **버전**: `0.5.1`
+- **홈페이지 & 라이브 데모**: https://vidkid-indy.github.io/vfunc-framework/ (라이브 데모: https://vidkid-indy.github.io/vfunc-framework/demo/)
 - **라이선스**: Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE), [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md))
 - **저장소**: https://github.com/vidkid-indy/vfunc-framework
 

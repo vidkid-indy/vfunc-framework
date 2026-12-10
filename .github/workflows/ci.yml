@@ -89,6 +89,15 @@ jobs:
           --health-interval=10s
           --health-timeout=5s
           --health-retries=10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=10s
+          --health-timeout=3s
+          --health-retries=5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
@@ -96,30 +105,32 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Verify Flyway migration and prod startup against MariaDB 11
+      - name: Verify Flyway migration and prod,redis startup against MariaDB 11 + Redis 7
         working-directory: backend
         run: |
           ./gradlew bootJar --console=plain
           JAR=$(ls build/libs/*.jar | grep -v -- '-plain.jar' | head -n 1)
-          SPRING_PROFILES_ACTIVE=prod \
+          SPRING_PROFILES_ACTIVE=prod,redis \
           SIMPLEBACKEND_SECRET="ci-only-secret-0123456789abcdef0123456789abcdef" \
           SPRING_DATASOURCE_URL="jdbc:mariadb://127.0.0.1:3306/vfunc" \
           SPRING_DATASOURCE_USERNAME="vfunc" \
           SPRING_DATASOURCE_PASSWORD="ci-test-password" \
+          SPRING_DATA_REDIS_HOST="127.0.0.1" \
+          SPRING_DATA_REDIS_PORT="6379" \
           SPRING_MAIL_HOST="localhost" \
           SERVER_SERVLET_SESSION_COOKIE_SECURE="false" \
           java -jar "$JAR" --server.port=18080 &
           APP_PID=$!
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:18080/api/config/public >/dev/null 2>&1; then
-              echo "App started and Flyway migrated MariaDB successfully."
+              echo "App started with Flyway (MariaDB 11) and Spring Session/RateLimiter (Redis 7)."
               kill $APP_PID
               exit 0
             fi
             sleep 2
           done
           kill $APP_PID || true
-          echo "App failed to start against MariaDB."
+          echo "App failed to start against MariaDB + Redis."
           exit 1
       - name: Verify Docker image build
         run: docker build -t vfunc-product-simple:ci .

@@ -9,6 +9,8 @@ import java.util.Map;
 /** Who is signed in: what the session keeps (never the password or its hash). */
 public record SessionUser(String id, String name, String email, List<String> roles) implements Serializable {
 
+    private static final long serialVersionUID = 1L;
+
     /** The shape the front end reads: { id, name, email, roles }. */
     public Map<String, Object> toJson() {
         Map<String, Object> out = new LinkedHashMap<>();

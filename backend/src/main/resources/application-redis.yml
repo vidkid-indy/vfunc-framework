@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# Distributed mode: Spring Session Redis + Redis sliding-window RateLimiter.
+# Activate together with prod behind Nginx: SPRING_PROFILES_ACTIVE=prod,redis
+spring:
+  session:
+    store-type: redis
+    redis:
+      namespace: vfunc:session
+      repository-type: indexed
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:127.0.0.1}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      password: ${SPRING_DATA_REDIS_PASSWORD:}

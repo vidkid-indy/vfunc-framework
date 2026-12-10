@@ -24,6 +24,7 @@ Downloaded by Gradle at build/test time (not vendored into the repository). See 
 | Spring Boot, Spring Framework, Spring Security | Web server & security | Apache-2.0 |
 | MyBatis & MyBatis-Spring-Boot-Starter | SQL mapping | Apache-2.0 |
 | Flyway (`flyway-core`, `flyway-mysql`) | Database schema migrations | Apache-2.0 |
+| Spring Data Redis & Spring Session Data Redis (Lettuce) | Distributed sessions & rate limiting (`redis` profile) | Apache-2.0 |
 | OWASP Java HTML Sanitizer | Server-side HTML allow-list sanitization | Apache-2.0 |
 | Jackson, HikariCP, Hibernate Validator | JSON, connection pool, validation | Apache-2.0 |
 | MariaDB Connector/J (`mariadb-java-client`) | JDBC driver (MariaDB / MySQL 8) | LGPL-2.1 |

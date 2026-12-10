@@ -46,6 +46,7 @@ after(async () => {
 async function fresh() {
   await server.reset(); // (the real back end: empty tables filled again, every session ended)
   await context.clearCookies();
+  await page.evaluate(() => sessionStorage.clear());
   await page.reload({ waitUntil: 'load' });
   await page.waitForSelector('form[data-action="v-login"]', { timeout: 60000 });
 }
@@ -111,7 +112,7 @@ test('menus: each role gets its own tree, groups only when a screen inside is al
   });
   assert.equal(result.anonymous, 'UNAUTHENTICATED');
   assert.deepEqual(result.admin.roots, ['home', 'admin', 'content', 'system', 'ops']);
-  assert.equal(result.admin.total, 24);
+  assert.equal(result.admin.total, 25);
   assert.equal(result.config, 12);
   assert.deepEqual(result.user.roots, ['home', 'content']);
   assert.equal(result.user.total, 7);
@@ -129,7 +130,7 @@ test('the dictionary of a language is a flat list of texts; an unknown call is r
     return out;
   });
   assert.equal(result.ko, '홈');
-  assert.equal(result.size, 43);
+  assert.equal(result.size, 44);
   assert.equal(result.unknown, 'UNKNOWN_CALL');
   assert.equal(result.groups, 'UNAUTHENTICATED', 'the codes are for a signed-in user');
   assert.deepEqual(problems, []);

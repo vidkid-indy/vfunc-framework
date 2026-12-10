@@ -238,6 +238,7 @@ for (const [userId, password] of [['admin', 'Admin!2345'], ['user', 'User!2345']
 
 test('a phone-sized screen: the shell has no sideways scroll, the menu starts closed', async () => {
   await page.setViewportSize({ width: 360, height: 740 });
+  await page.evaluate(() => sessionStorage.clear());
   await page.reload({ waitUntil: 'load' });
   await page.waitForSelector('form[data-action="v-login"]');
   await signIn('user', 'User!2345');

@@ -21,16 +21,33 @@ export class PostListForm extends vf.VSearchGridForm {
   }
 
   async makeControls() {
+    const query = (this.props && this.props.query) || {};
     const kind = this.postKind();
     const me = await call('auth.me');
     const canWrite = !kind.adminOnly || me.roles.indexOf('R_ADMIN') >= 0;
     this.categories = kind.categoryGroup ? await categoryOptions(kind.categoryGroup) : null;
-    this.keywordField = new vf.VInput({ label: vf.t('posts.keyword'), name: 'keyword', autocomplete: 'off' });
+    this.keywordField = new vf.VInput({ label: vf.t('posts.keyword'), name: 'keyword', value: query.keyword || '', autocomplete: 'off' });
     this.fields = new vf.VHBox({ gap: 'sm', wrap: true });
     this.fields.add(this.keywordField);
     if (this.categories) {
-      this.categoryField = new vf.VSelect({ label: vf.t('posts.category'), name: 'category', placeholder: vf.t('common.all'), options: this.categories });
+      this.categoryField = new vf.VSelect({ label: vf.t('posts.category'), name: 'category', value: this.categories.some((c) => c.value === query.category) ? query.category : '', placeholder: vf.t('common.all'), options: this.categories });
       this.fields.add(this.categoryField);
+    }
+    if (kind.type === 'QNA') {
+      const answerVal = query.answerStatus === 'WAITING' || query.answerStatus === 'ANSWERED' ? query.answerStatus : '';
+      this.answerStatusField = new vf.VSelect({
+        label: vf.t('posts.status'),
+        name: 'answerStatus',
+        value: answerVal,
+        placeholder: vf.t('common.all'),
+        options: [
+          { value: 'WAITING', label: vf.t('posts.waiting') },
+          { value: 'ANSWERED', label: vf.t('posts.answered') }
+        ]
+      });
+      this.mineField = new vf.VCheckbox({ label: vf.t('posts.mineOnly'), name: 'mine', checked: query.mine === '1' || query.mine === 'true' });
+      this.fields.add(this.answerStatusField);
+      this.fields.add(this.mineField);
     }
     this.bar = new vf.VToolbar({ items: canWrite ? [{ key: 'add', label: vf.t(kind.addLabel), variant: 'primary', busy: false, onClick: () => this.addPost() }] : [] });
   }
@@ -53,7 +70,11 @@ export class PostListForm extends vf.VSearchGridForm {
   async getGridData() {
     const kind = this.postKind();
     const rows = await call('boards.search', {
-      type: kind.type, keyword: this.keywordField.getValue(), category: this.categoryField ? this.categoryField.getValue() : ''
+      type: kind.type,
+      keyword: this.keywordField.getValue(),
+      category: this.categoryField ? this.categoryField.getValue() : '',
+      answerStatus: this.answerStatusField ? this.answerStatusField.getValue() : '',
+      mine: this.mineField && this.mineField.getValue() ? '1' : ''
     });
     const names = {};
     (this.categories || []).forEach((c) => { names[c.value] = c.label; });

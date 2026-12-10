@@ -311,6 +311,7 @@
     "status": "상태",
     "answered": "답변 완료",
     "waiting": "답변 대기",
+    "mineOnly": "내 질문만 보기",
     "secret": "비밀",
     "popup": "팝업",
     "keyword": "검색 (제목, 내용)",

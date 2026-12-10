@@ -230,13 +230,14 @@ export const system = {
 
   // --- the API list ----------------------------------------------------------------------------
 
-  async 'apis.search'(db, { q, group, status }, session) {
+  async 'apis.search'(db, { q, group, status, devStatus }, session) {
     requireApiUser(session);
     const where = ['1 = 1'];
     const args = [];
     if (text(q)) { where.push('(api_id LIKE ? OR api_name LIKE ? OR api_url LIKE ?)'); const like = '%' + text(q) + '%'; args.push(like, like, like); }
     if (text(group)) { where.push('api_group = ?'); args.push(text(group)); }
     if (text(status)) { where.push('api_status = ?'); args.push(text(status)); }
+    if (text(devStatus)) { where.push('dev_status = ?'); args.push(text(devStatus)); }
     return db.query('SELECT * FROM tb_apis WHERE ' + where.join(' AND ') + ' ORDER BY api_group, api_id', args);
   },
 

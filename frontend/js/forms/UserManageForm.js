@@ -21,11 +21,12 @@ export class UserManageForm extends vf.VSearchGridForm {
   }
 
   async makeControls() {
+    const query = (this.props && this.props.query) || {};
     this.roles = await call('roles.list');
-    this.userIdField = new vf.VInput({ label: vf.t('users.userId'), name: 'userId', autocomplete: 'off' });
-    this.nameField = new vf.VInput({ label: vf.t('users.name'), name: 'name', autocomplete: 'off' });
-    this.statusField = new vf.VSelect({ label: vf.t('users.status'), name: 'status', placeholder: vf.t('common.all'), options: STATUSES.map((s) => ({ value: s, label: statusName(s) })) });
-    this.roleField = new vf.VSelect({ label: vf.t('users.role'), name: 'role', placeholder: vf.t('common.all'), options: this.roles.map((r) => ({ value: r.role_id, label: r.role_name })) });
+    this.userIdField = new vf.VInput({ label: vf.t('users.userId'), name: 'userId', value: query.userId || '', autocomplete: 'off' });
+    this.nameField = new vf.VInput({ label: vf.t('users.name'), name: 'name', value: query.name || '', autocomplete: 'off' });
+    this.statusField = new vf.VSelect({ label: vf.t('users.status'), name: 'status', value: STATUSES.indexOf(query.status) >= 0 ? query.status : '', placeholder: vf.t('common.all'), options: STATUSES.map((s) => ({ value: s, label: statusName(s) })) });
+    this.roleField = new vf.VSelect({ label: vf.t('users.role'), name: 'role', value: this.roles.some((r) => r.role_id === query.role) ? query.role : '', placeholder: vf.t('common.all'), options: this.roles.map((r) => ({ value: r.role_id, label: r.role_name })) });
     this.fields = new vf.VHBox({ gap: 'sm', wrap: true });
     [this.userIdField, this.nameField, this.statusField, this.roleField].forEach((control) => this.fields.add(control));
     this.bar = new vf.VToolbar({ items: [

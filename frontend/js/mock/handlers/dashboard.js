@@ -14,6 +14,7 @@ export const dashboard = {
     const dev = user.roles.indexOf('R_DEV') >= 0;
     const out = {
       notices: db.query('SELECT board_id, title, created_at FROM tb_boards WHERE board_type = ? AND is_deleted = 0 ORDER BY board_id DESC LIMIT 5', ['NOTICE']),
+      noticeTotal: count(db, 'SELECT COUNT(*) AS n FROM tb_boards WHERE board_type = ? AND is_deleted = 0', ['NOTICE']),
       posts: db.query('SELECT board_type AS type, COUNT(*) AS n FROM tb_boards WHERE is_deleted = 0 AND is_secret = 0 GROUP BY board_type ORDER BY board_type'),
       myQna: {
         total: count(db, 'SELECT COUNT(*) AS n FROM tb_boards WHERE board_type = ? AND writer_id = ? AND is_deleted = 0', ['QNA', user.id]),

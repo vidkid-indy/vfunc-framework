@@ -321,8 +321,11 @@ public class SystemService {
     // --- the API list ----------------------------------------------------------------------------
 
     public List<Map<String, Object>> apis(Map<String, String> q) {
-        return Dates.plain(db.apis(orNull(atMost(text(q.get("q")), "The search", 100)), orNull(atMost(text(q.get("group")), "The group", 50)),
-                orNull(atMost(text(q.get("status")), "The status", 20))));
+        return Dates.plain(db.apis(
+                orNull(atMost(text(q.get("q")), "The search", 100)),
+                orNull(atMost(text(q.get("group")), "The group", 50)),
+                orNull(atMost(text(q.get("status")), "The status", 20)),
+                orNull(atMost(text(q.get("devStatus")), "The work status", 20))));
     }
 
     public List<String> apiGroups() {

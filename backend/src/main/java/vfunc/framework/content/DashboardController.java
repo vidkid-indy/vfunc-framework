@@ -26,6 +26,9 @@ public class DashboardController {
         @Select("SELECT board_id, title, created_at FROM tb_boards WHERE board_type = 'NOTICE' AND is_deleted = 0 ORDER BY board_id DESC LIMIT 5")
         List<Map<String, Object>> notices();
 
+        @Select("SELECT COUNT(*) FROM tb_boards WHERE board_type = 'NOTICE' AND is_deleted = 0")
+        long noticeTotal();
+
         @Select("SELECT board_type AS type, COUNT(*) AS n FROM tb_boards WHERE is_deleted = 0 AND is_secret = 0 GROUP BY board_type ORDER BY board_type")
         List<Map<String, Object>> posts();
 
@@ -67,6 +70,7 @@ public class DashboardController {
         boolean dev = me.roles().contains("R_DEV");
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("notices", Dates.plain(mapper.notices()));
+        out.put("noticeTotal", mapper.noticeTotal());
         out.put("posts", mapper.posts());
         Map<String, Object> mine = new LinkedHashMap<>();
         mine.put("total", mapper.myQuestions(me.id()));

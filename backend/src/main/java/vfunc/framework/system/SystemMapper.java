@@ -115,9 +115,12 @@ public interface SystemMapper {
     @Select("<script>SELECT * FROM tb_apis WHERE 1 = 1 "
             + "<if test='q != null'>AND (LOWER(api_id) LIKE CONCAT('%', LOWER(#{q}), '%') OR LOWER(api_name) LIKE CONCAT('%', LOWER(#{q}), '%') "
             + "OR LOWER(api_url) LIKE CONCAT('%', LOWER(#{q}), '%'))</if> "
-            + "<if test='group != null'>AND api_group = #{group}</if> <if test='status != null'>AND api_status = #{status}</if> "
+            + "<if test='group != null'>AND api_group = #{group}</if> "
+            + "<if test='status != null'>AND api_status = #{status}</if> "
+            + "<if test='devStatus != null'>AND dev_status = #{devStatus}</if> "
             + "ORDER BY api_group, api_id</script>")
-    List<Map<String, Object>> apis(@Param("q") String q, @Param("group") String group, @Param("status") String status);
+    List<Map<String, Object>> apis(@Param("q") String q, @Param("group") String group,
+                                   @Param("status") String status, @Param("devStatus") String devStatus);
 
     @Select("SELECT DISTINCT api_group FROM tb_apis ORDER BY api_group")
     List<String> apiGroups();

@@ -50,8 +50,8 @@ function view(row, user) {
 
 export const boards = {
   /** The list of a kind. A secret question shows its title to everybody, its text only to who may read it. */
-  async 'boards.search'(db, { type, keyword, category }, session) {
-    requireUser(session);
+  async 'boards.search'(db, { type, keyword, category, answerStatus, mine }, session) {
+    const user = requireUser(session);
     const kind = typeOf(type);
     const where = ['board_type = ?', 'is_deleted = 0'];
     const args = [kind];
@@ -62,6 +62,16 @@ export const boards = {
       if (kind !== 'QNA') args.push(like);
     }
     if (text(category)) { where.push('category = ?'); args.push(text(category)); }
+    if (kind === 'QNA') {
+      const st = text(answerStatus);
+      if (st === 'WAITING') where.push('(answer_content IS NULL OR answer_content = \'\')');
+      else if (st === 'ANSWERED') where.push('(answer_content IS NOT NULL AND answer_content <> \'\')');
+    }
+    const mineFlag = text(mine).toLowerCase();
+    if (mineFlag === '1' || mineFlag === 'true') {
+      where.push('writer_id = ?');
+      args.push(user.id);
+    }
     return db.query('SELECT board_id, board_type, category, title, ' + (kind === 'FAQ' ? 'content, ' : '') + 'writer_id, writer_name, is_secret, is_popup, view_count, created_at, (answer_content IS NOT NULL AND answer_content <> \'\') AS answered FROM tb_boards WHERE '
       + where.join(' AND ') + ' ORDER BY board_id DESC', args);
   },

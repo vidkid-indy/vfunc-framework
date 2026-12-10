@@ -35,14 +35,16 @@ export class ApiManageForm extends vf.VSearchGridGridForm {
   }
 
   async makeControls() {
+    const query = (this.props && this.props.query) || {};
     const me = await call('auth.me');
     this.admin = me.roles.indexOf('R_ADMIN') >= 0;
     this.groups = await call('apis.groups');
-    this.queryField = new vf.VInput({ label: vf.t('api.query'), name: 'q', autocomplete: 'off' });
-    this.groupField = new vf.VSelect({ label: vf.t('api.group'), name: 'group', placeholder: vf.t('common.all'), options: this.groups.map((g) => ({ value: g, label: g })) });
-    this.statusField = new vf.VSelect({ label: vf.t('api.status'), name: 'status', placeholder: vf.t('common.all'), options: options('api.s', STATUSES) });
+    this.queryField = new vf.VInput({ label: vf.t('api.query'), name: 'q', value: query.q || '', autocomplete: 'off' });
+    this.groupField = new vf.VSelect({ label: vf.t('api.group'), name: 'group', value: this.groups.indexOf(query.group) >= 0 ? query.group : '', placeholder: vf.t('common.all'), options: this.groups.map((g) => ({ value: g, label: g })) });
+    this.statusField = new vf.VSelect({ label: vf.t('api.status'), name: 'status', value: STATUSES.indexOf(query.status) >= 0 ? query.status : '', placeholder: vf.t('common.all'), options: options('api.s', STATUSES) });
+    this.devStatusField = new vf.VSelect({ label: vf.t('api.devStatus'), name: 'devStatus', value: DEV_STATUSES.indexOf(query.devStatus) >= 0 ? query.devStatus : '', placeholder: vf.t('common.all'), options: options('api.d', DEV_STATUSES) });
     this.fields = new vf.VHBox({ gap: 'sm', wrap: true });
-    [this.queryField, this.groupField, this.statusField].forEach((c) => this.fields.add(c));
+    [this.queryField, this.groupField, this.statusField, this.devStatusField].forEach((c) => this.fields.add(c));
     const buttons = [
       { key: 'add', label: vf.t('api.add'), variant: 'primary', busy: false, onClick: () => this.edit(true) },
       { key: 'edit', label: vf.t('common.edit'), disabled: true, busy: false, onClick: () => this.edit(false) }
@@ -80,7 +82,7 @@ export class ApiManageForm extends vf.VSearchGridGridForm {
   }
 
   async getMasterGridData() {
-    const rows = await call('apis.search', { q: this.queryField.getValue(), group: this.groupField.getValue(), status: this.statusField.getValue() });
+    const rows = await call('apis.search', { q: this.queryField.getValue(), group: this.groupField.getValue(), status: this.statusField.getValue(), devStatus: this.devStatusField.getValue() });
     this.rows = rows;
     return rows.map((r) => Object.assign({ id: r.api_id, status_text: vf.t('api.s.' + r.api_status), dev_text: vf.t('api.d.' + r.dev_status) }, r));
   }

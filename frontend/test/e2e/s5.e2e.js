@@ -235,8 +235,25 @@ test('dashboard cards and notices are clickable on both the login page and the d
   await dialog().getByRole('button', { name: 'Close', exact: true }).last().click();
   await page.waitForSelector('[role="dialog"]', { state: 'detached' });
 
-  await page.locator('main [data-action="go"][data-route="/notice"]').click();
-  await page.waitForSelector('main h2:has-text("Notices")');
-  assert.equal(await page.evaluate(() => window.location.hash), '#/notice');
+  const doneCount = Number(await page.locator('main [data-action="go"][data-route="/api?devStatus=DONE"] .vf-stat-card__value').innerText());
+  await page.locator('main [data-action="go"][data-route="/api?devStatus=DONE"]').click();
+  await page.waitForSelector('main select[name="devStatus"]');
+  await page.waitForSelector('main [data-action="row"]');
+  assert.equal(await page.locator('main select[name="devStatus"]').inputValue(), 'DONE');
+  const rows = page.locator('main [data-action="row"]');
+  assert.equal(await rows.count(), doneCount, 'filtered row count matches the dashboard Done card');
+  const texts = await rows.allInnerTexts();
+  assert.ok(texts.every((t) => /Done/.test(t)), 'every row matches Done work status');
+
+  // Navigate back to Dashboard and verify Pending Users & Waiting Q&A filters.
+  await page.locator('.v-app__sidebar').getByRole('link', { name: 'Dashboard' }).click();
+  await page.locator('main [data-action="go"][data-route="/user?status=PENDING"]').click();
+  await page.waitForSelector('main select[name="status"]');
+  assert.equal(await page.locator('main select[name="status"]').inputValue(), 'PENDING');
+
+  await page.locator('.v-app__sidebar').getByRole('link', { name: 'Dashboard' }).click();
+  await page.locator('main [data-action="go"][data-route="/qna?answerStatus=WAITING"]').click();
+  await page.waitForSelector('main select[name="answerStatus"]');
+  assert.equal(await page.locator('main select[name="answerStatus"]').inputValue(), 'WAITING');
   assert.deepEqual(problems, []);
 });

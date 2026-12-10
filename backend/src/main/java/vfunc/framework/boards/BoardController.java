@@ -27,8 +27,7 @@ public class BoardController {
 
     @GetMapping("/api/boards")
     public List<Map<String, Object>> search(@RequestParam Map<String, String> query) {
-        session.require();
-        return boards.search(query);
+        return boards.search(query, session.require());
     }
 
     @GetMapping("/api/boards/item")

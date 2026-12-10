@@ -111,11 +111,20 @@ public class BoardService {
     }
 
     /** The list of a kind. A secret question shows its title to everybody, its text to nobody here. */
-    public List<Map<String, Object>> search(Map<String, String> q) {
+    public List<Map<String, Object>> search(Map<String, String> q, SessionUser user) {
         String kind = typeOf(q.get("type"));
         String keyword = orNull(atMost(text(q.get("keyword")), "The search", 100));
         String category = orNull(atMost(text(q.get("category")), "The category", 50));
-        return Dates.plain(db.search(kind, keyword, category, kind.equals("FAQ"), kind.equals("QNA")));
+        String answerStatus = null;
+        if ("QNA".equals(kind)) {
+            String rawStatus = text(q.get("answerStatus"));
+            if ("WAITING".equals(rawStatus) || "ANSWERED".equals(rawStatus)) {
+                answerStatus = rawStatus;
+            }
+        }
+        String mineRaw = text(q.get("mine"));
+        String writerId = ("1".equals(mineRaw) || "true".equalsIgnoreCase(mineRaw)) && user != null ? user.id() : null;
+        return Dates.plain(db.search(kind, keyword, category, answerStatus, writerId, kind.equals("FAQ"), kind.equals("QNA")));
     }
 
     /** One post with its text; reading counts a view (not the writer's own, not the FAQ). */

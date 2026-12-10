@@ -41,9 +41,13 @@ public interface BoardMapper {
             + "<if test='keyword != null'>AND (LOWER(title) LIKE CONCAT('%', LOWER(#{keyword}), '%')"
             + "<if test='!titleOnly'> OR LOWER(content) LIKE CONCAT('%', LOWER(#{keyword}), '%')</if>)</if> "
             + "<if test='category != null'>AND category = #{category}</if> "
+            + "<if test='answerStatus == \"WAITING\"'>AND (answer_content IS NULL OR answer_content = '')</if> "
+            + "<if test='answerStatus == \"ANSWERED\"'>AND answer_content IS NOT NULL AND answer_content &lt;&gt; ''</if> "
+            + "<if test='writerId != null'>AND writer_id = #{writerId}</if> "
             + "ORDER BY board_id DESC LIMIT 1000</script>")
     List<Map<String, Object>> search(@Param("type") String type, @Param("keyword") String keyword,
-                                     @Param("category") String category, @Param("withContent") boolean withContent,
+                                     @Param("category") String category, @Param("answerStatus") String answerStatus,
+                                     @Param("writerId") String writerId, @Param("withContent") boolean withContent,
                                      @Param("titleOnly") boolean titleOnly);
 
     @Select("SELECT * FROM tb_boards WHERE board_id = #{id} AND is_deleted = 0")

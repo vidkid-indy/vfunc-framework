@@ -70,18 +70,18 @@ export class DashboardForm extends vf.VDashboardForm {
     this.statCards.forEach((card) => this.remove(card));
     this.statCards = [];
     const card = (cardProps, route) => this.statCards.push(this.add(new LinkCard({ cardProps, route }), 'cards'));
-    card({ label: vf.t('dashboard.notices'), value: stats.notices.length, description: stats.notices[0] ? stats.notices[0].title : '' }, '/notice');
-    card({ label: vf.t('dashboard.myQna'), value: stats.myQna.total, description: vf.t('dashboard.myQnaValue', stats.myQna) }, '/qna');
+    card({ label: vf.t('dashboard.notices'), value: stats.noticeTotal != null ? stats.noticeTotal : stats.notices.length, description: stats.notices[0] ? stats.notices[0].title : '' }, '/notice');
+    card({ label: vf.t('dashboard.myQna'), value: stats.myQna.total, description: vf.t('dashboard.myQnaValue', stats.myQna) }, '/qna?mine=1');
     if (stats.users) {
       card({ label: vf.t('dashboard.users'), value: stats.users.total }, '/user');
-      card({ label: vf.t('dashboard.pending'), value: stats.users.pending }, '/user');
-      card({ label: vf.t('dashboard.qnaWaiting'), value: stats.qnaWaiting }, '/qna');
+      card({ label: vf.t('dashboard.pending'), value: stats.users.pending }, '/user?status=PENDING');
+      card({ label: vf.t('dashboard.qnaWaiting'), value: stats.qnaWaiting }, '/qna?answerStatus=WAITING');
     }
     if (stats.apis) {
       card({ label: vf.t('dashboard.apis'), value: stats.apis.total }, '/api');
-      card({ label: vf.t('dashboard.apiReady'), value: stats.apis.ready }, '/api');
-      card({ label: vf.t('dashboard.apiDoing'), value: stats.apis.doing }, '/api');
-      card({ label: vf.t('dashboard.apiDone'), value: stats.apis.done }, '/api');
+      card({ label: vf.t('dashboard.apiReady'), value: stats.apis.ready }, '/api?devStatus=READY');
+      card({ label: vf.t('dashboard.apiDoing'), value: stats.apis.doing }, '/api?devStatus=DOING');
+      card({ label: vf.t('dashboard.apiDone'), value: stats.apis.done }, '/api?devStatus=DONE');
     }
     this.add(this.chartPanel, 'cards', { keep: true });
     this.add(this.recentPanel, 'cards', { keep: true });

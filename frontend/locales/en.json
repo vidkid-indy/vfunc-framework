@@ -311,6 +311,7 @@
     "status": "Status",
     "answered": "Answered",
     "waiting": "Waiting",
+    "mineOnly": "My questions only",
     "secret": "Secret",
     "popup": "Popup",
     "keyword": "Search (title, text)",

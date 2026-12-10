@@ -28,10 +28,11 @@ export class LicenseManageForm extends SelectGridForm {
       buttons.push({ key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, busy: false, onClick: () => this.removeRows() });
     }
     this.bar = new vf.VToolbar({ items: buttons });
-    this.bar.add(new ExcelIconButtons({ onExport: () => this.exportList() }), 'end');
+    this.excelTools = new ExcelIconButtons({ onExport: () => this.exportList() });
   }
 
   getSearchFields() { return this.queryField; }
+  getBodyInfoButtonsLayout() { return this.excelTools; }
   getBodyButtonsLayout() { return this.bar; }
 
   getGridColumns() {

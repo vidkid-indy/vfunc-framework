@@ -23,12 +23,11 @@ export class AccessLogForm extends vf.VSearchGridForm {
     this.actionField = new vf.VSelect({ label: vf.t('accesslog.action'), name: 'action', placeholder: vf.t('common.all'), options: this.actions.map((a) => ({ value: a, label: a })) });
     this.fields = new vf.VHBox({ gap: 'sm', wrap: true });
     [this.fromField, this.toField, this.userField, this.actionField].forEach((c) => this.fields.add(c));
-    this.bar = new vf.VToolbar({ items: [] });
-    this.bar.add(new ExcelIconButtons({ onExport: () => this.exportList() }), 'end');
+    this.excelTools = new ExcelIconButtons({ onExport: () => this.exportList() });
   }
 
   getSearchFields() { return this.fields; }
-  getBodyButtonsLayout() { return this.bar; }
+  getBodyInfoButtonsLayout() { return this.excelTools; }
 
   getGridColumns() {
     return [

@@ -274,3 +274,6 @@ body {
 .sf-icon-btn--excel {
   color: var(--vf-color-success);
 }
+.v-layout-form__body-info-buttons {
+  margin-inline-start: auto;
+}

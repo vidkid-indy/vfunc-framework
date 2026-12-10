@@ -1,9 +1,13 @@
-vfunc.product.simple
-Copyright 2026 vfunc contributors
+vfunc-framework
+Copyright 2026 vidkid (https://github.com/vidkid-indy)
+
+Repository:
+  https://github.com/vidkid-indy/vfunc-framework
 
 This product includes software derived from vfunc.js (Apache-2.0):
   https://github.com/vidkid-indy/vfunc
 
 Third-party components bundled or used in this repository are listed in:
+  - THIRD_PARTY_LICENSES.md
   - frontend/vendor/README.md
   - backend/THIRD_PARTY.md

@@ -1,0 +1,187 @@
+{
+  "screen_id": "SCR_ADM_05",
+  "screen_code": "ADM_MENU_01",
+  "screen_name": "메뉴 관리",
+  "meta": {
+    "module": "ADMIN",
+    "author": "vfunc",
+    "version": "1.0",
+    "updated_at": "2026-12-10",
+    "status": "IMPLEMENTED"
+  },
+  "layout": {
+    "base_template": "VTreeMasterForm",
+    "search_bar": false,
+    "master_content": "TREE",
+    "detail_content": "FORM",
+    "orientation": "horizontal"
+  },
+  "roles_permitted": ["R_ADMIN"],
+  "menu_registration": {
+    "menu_id": "menu",
+    "parent_menu_id": "admin",
+    "menu_name": "menu.menu",
+    "program_id": "MenuManageForm",
+    "sort_order": 7,
+    "role_grants": [
+      { "role_id": "R_ADMIN", "can_read": true, "can_write": true, "can_delete": true }
+    ]
+  },
+  "backend_apis": [
+    {
+      "api_id": "API_MENU_01",
+      "route_key": "menus.all",
+      "name": "전체 메뉴 트리 조회",
+      "method": "GET",
+      "url": "/api/menus",
+      "access": "ADMIN",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_menus",
+      "request_fields": [],
+      "response_fields": [
+        { "name": "menu_id", "type": "string", "source_column": "tb_menus.menu_id" },
+        { "name": "parent_id", "type": "string", "source_column": "tb_menus.parent_id" },
+        { "name": "menu_name", "type": "string", "source_column": "tb_menus.menu_name" },
+        { "name": "program_id", "type": "string", "source_column": "tb_menus.program_id" },
+        { "name": "sort_order", "type": "number", "source_column": "tb_menus.sort_order" },
+        { "name": "is_active", "type": "boolean", "source_column": "tb_menus.is_active" }
+      ]
+    },
+    {
+      "api_id": "API_MENU_02",
+      "route_key": "menus.save",
+      "name": "메뉴(폴더/화면) 등록·수정 및 사전 연동",
+      "method": "POST",
+      "url": "/api/menus/save",
+      "access": "ADMIN",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_menus",
+      "request_fields": [
+        { "name": "isNew", "type": "boolean", "required": true, "source": "BODY" },
+        { "name": "type", "type": "string", "required": true, "source": "BODY" },
+        { "name": "menuId", "type": "string", "required": true, "source": "BODY" },
+        { "name": "parentId", "type": "string", "required": false, "source": "BODY" },
+        { "name": "programId", "type": "string", "required": false, "source": "BODY" },
+        { "name": "nameEn", "type": "string", "required": true, "source": "BODY" },
+        { "name": "nameKo", "type": "string", "required": true, "source": "BODY" },
+        { "name": "sortOrder", "type": "number", "required": false, "source": "BODY" },
+        { "name": "active", "type": "boolean", "required": false, "source": "BODY" }
+      ],
+      "response_fields": [
+        { "name": "menuId", "type": "string", "source_column": "tb_menus.menu_id" }
+      ]
+    },
+    {
+      "api_id": "API_MENU_03",
+      "route_key": "menus.move",
+      "name": "메뉴 정렬 순서 위/아래 이동",
+      "method": "POST",
+      "url": "/api/menus/move",
+      "access": "ADMIN",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_menus",
+      "request_fields": [
+        { "name": "menuId", "type": "string", "required": true, "source": "BODY" },
+        { "name": "direction", "type": "number", "required": true, "source": "BODY" }
+      ],
+      "response_fields": []
+    },
+    {
+      "api_id": "API_MENU_04",
+      "route_key": "menus.delete",
+      "name": "메뉴 삭제 (하위 메뉴가 비어있을 때만 허용)",
+      "method": "POST",
+      "url": "/api/menus/delete",
+      "access": "ADMIN",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_menus",
+      "request_fields": [
+        { "name": "menuId", "type": "string", "required": true, "source": "BODY" }
+      ],
+      "response_fields": []
+    },
+    {
+      "api_id": "API_MENU_05",
+      "route_key": "dictionary.byLang",
+      "name": "다국어 사전 재조회",
+      "method": "GET",
+      "url": "/api/dictionary",
+      "access": "PUBLIC",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_dictionaries",
+      "request_fields": [
+        { "name": "lang", "type": "string", "required": true, "source": "QUERY" }
+      ],
+      "response_fields": []
+    }
+  ],
+  "ui_elements": [
+    {
+      "element_no": 1,
+      "element_id": "EL_01",
+      "name": "트리 툴바 (새 폴더·새 화면·위로·아래로·삭제)",
+      "component_type": "vf.VToolbar"
+    },
+    {
+      "element_no": 2,
+      "element_id": "EL_02",
+      "name": "메뉴 계층 트리",
+      "component_type": "vf.VTree"
+    },
+    {
+      "element_no": 3,
+      "element_id": "EL_03",
+      "name": "선택 메뉴 상세 폼",
+      "component_type": "vf.VRecordForm"
+    }
+  ],
+  "validation_rules": [
+    { "field": "menuId", "condition": "!value || length > 31", "message": "메뉴 ID는 소문자 경로 형태이며 최대 31자입니다." },
+    { "field": "parentId", "condition": "cycle || parentHasProgramId", "message": "순환 참조 또는 화면 아래에 하위 메뉴를 둘 수 없습니다." },
+    { "field": "menuId", "condition": "hasChildrenOnDelete", "message": "하위 메뉴가 있는 폴더는 삭제할 수 없습니다." }
+  ],
+  "functional_event_rules": [
+    {
+      "badge_no": "①",
+      "event_name": "ON_LOAD_TREE",
+      "trigger_element": "[role=\"tree\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_MENU_01",
+      "description": "전체 메뉴를 트리 구조로 조회하고 펼친다."
+    },
+    {
+      "badge_no": "②",
+      "event_name": "ON_SAVE_MENU",
+      "trigger_element": "form [type=\"submit\"]",
+      "action_type": "API_CALL",
+      "target_api_ids": ["API_MENU_02", "API_MENU_05"],
+      "description": "메뉴와 다국어 이름(en/ko)을 저장한 뒤 사전을 갱신하고 트리를 재조회한다."
+    },
+    {
+      "badge_no": "③",
+      "event_name": "ON_MOVE_MENU",
+      "trigger_element": "[data-action=\"up\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_MENU_03",
+      "description": "선택한 메뉴의 정렬 순서를 위 또는 아래로 이동한다."
+    },
+    {
+      "badge_no": "④",
+      "event_name": "ON_DELETE_MENU",
+      "trigger_element": "[role=\"alertdialog\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_MENU_04",
+      "description": "하위 메뉴가 없는 노드만 확인 후 삭제한다."
+    }
+  ],
+  "test_scenarios": [
+    {
+      "scenario_id": "TS_01",
+      "name": "폴더·화면 추가, 순서 이동, 비어있는 폴더 삭제 검증",
+      "covers_badges": ["①", "②", "③", "④"],
+      "steps": [
+        { "action": "ASSERT_VISIBLE", "selector": "[role=\"tree\"]" }
+      ]
+    }
+  ]
+}

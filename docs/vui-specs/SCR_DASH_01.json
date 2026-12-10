@@ -1,0 +1,100 @@
+{
+  "screen_id": "SCR_DASH_01",
+  "screen_code": "HOME_DASH_01",
+  "screen_name": "대시보드",
+  "meta": {
+    "module": "HOME",
+    "author": "vfunc",
+    "version": "1.0",
+    "updated_at": "2026-12-10",
+    "status": "IMPLEMENTED"
+  },
+  "layout": {
+    "base_template": "VDashboardForm",
+    "search_bar": false,
+    "master_content": "CARDS_AND_CHART",
+    "detail_content": null,
+    "orientation": null
+  },
+  "roles_permitted": ["R_ADMIN", "R_USER", "R_DEV"],
+  "menu_registration": {
+    "menu_id": "dashboard",
+    "parent_menu_id": "home",
+    "menu_name": "menu.dashboard",
+    "program_id": "DashboardForm",
+    "sort_order": 2,
+    "role_grants": [
+      { "role_id": "R_ADMIN", "can_read": true, "can_write": true, "can_delete": true },
+      { "role_id": "R_USER", "can_read": true, "can_write": false, "can_delete": false },
+      { "role_id": "R_DEV", "can_read": true, "can_write": false, "can_delete": false }
+    ]
+  },
+  "backend_apis": [
+    {
+      "api_id": "API_DASH_01",
+      "route_key": "dashboard.stats",
+      "name": "역할별 대시보드 요약 통계 조회",
+      "method": "GET",
+      "url": "/api/dashboard/stats",
+      "access": "USER",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_boards",
+      "request_fields": [],
+      "response_fields": [
+        { "name": "notices", "type": "array", "source_column": "tb_boards" },
+        { "name": "myQna", "type": "object", "source_column": "tb_boards" },
+        { "name": "posts", "type": "array", "source_column": "tb_boards.board_type" },
+        { "name": "users", "type": "object", "source_column": "tb_users" },
+        { "name": "qnaWaiting", "type": "number", "source_column": "tb_boards" },
+        { "name": "apis", "type": "object", "source_column": "tb_apis" }
+      ]
+    }
+  ],
+  "ui_elements": [
+    {
+      "element_no": 1,
+      "element_id": "EL_01",
+      "name": "새로고침 버튼",
+      "component_type": "vf.VButton"
+    },
+    {
+      "element_no": 2,
+      "element_id": "EL_02",
+      "name": "역할별 요약 KPI 카드",
+      "component_type": "vf.VStatCard"
+    },
+    {
+      "element_no": 3,
+      "element_id": "EL_03",
+      "name": "게시판 유형별 막대 차트",
+      "component_type": "vf.VChart"
+    },
+    {
+      "element_no": 4,
+      "element_id": "EL_04",
+      "name": "최신 공지 목록",
+      "component_type": "vf.VListView"
+    }
+  ],
+  "validation_rules": [],
+  "functional_event_rules": [
+    {
+      "badge_no": "①",
+      "event_name": "ON_LOAD_STATS",
+      "trigger_element": "[data-ref=\"cards\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_DASH_01",
+      "description": "화면 진입 또는 새로고침 클릭 시 로그인 역할에 허용된 통계 카드·차트·최신 공지를 갱신한다."
+    }
+  ],
+  "test_scenarios": [
+    {
+      "scenario_id": "TS_01",
+      "name": "역할별 대시보드 카드 및 차트 노출 확인",
+      "covers_badges": ["①"],
+      "steps": [
+        { "action": "ASSERT_VISIBLE", "selector": "[data-ref=\"cards\"]" }
+      ]
+    }
+  ]
+}

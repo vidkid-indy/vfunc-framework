@@ -1,0 +1,228 @@
+{
+  "screen_id": "SCR_ADM_01",
+  "screen_code": "SYS_CODE_01",
+  "screen_name": "공통 코드 관리",
+  "meta": {
+    "module": "SYSTEM",
+    "author": "vfunc",
+    "version": "1.0",
+    "updated_at": "2026-12-10",
+    "status": "IMPLEMENTED"
+  },
+  "layout": {
+    "base_template": "VSearchGridGridForm",
+    "search_bar": true,
+    "master_content": "GRID",
+    "detail_content": "GRID",
+    "orientation": "horizontal"
+  },
+  "roles_permitted": ["R_ADMIN"],
+  "menu_registration": {
+    "menu_id": "code",
+    "parent_menu_id": "system",
+    "menu_name": "menu.code",
+    "program_id": "CodeManageForm",
+    "sort_order": 14,
+    "role_grants": [
+      { "role_id": "R_ADMIN", "can_read": true, "can_write": true, "can_delete": true }
+    ]
+  },
+  "backend_apis": [
+    {
+      "api_id": "API_CODE_01",
+      "route_key": "codes.groups",
+      "name": "코드 그룹 목록 조회",
+      "method": "GET",
+      "url": "/api/codes/groups",
+      "access": "USER",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_code_groups",
+      "request_fields": [
+        { "name": "q", "type": "string", "required": false, "source": "QUERY" }
+      ],
+      "response_fields": [
+        { "name": "group_id", "type": "string", "source_column": "tb_code_groups.group_id" },
+        { "name": "group_name", "type": "string", "source_column": "tb_code_groups.group_name" },
+        { "name": "description", "type": "string", "source_column": "tb_code_groups.description" }
+      ]
+    },
+    {
+      "api_id": "API_CODE_02",
+      "route_key": "codes.list",
+      "name": "선택 그룹의 코드 목록 조회",
+      "method": "GET",
+      "url": "/api/codes",
+      "access": "USER",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_codes",
+      "request_fields": [
+        { "name": "groupId", "type": "string", "required": true, "source": "QUERY" }
+      ],
+      "response_fields": [
+        { "name": "code_id", "type": "string", "source_column": "tb_codes.code_id" },
+        { "name": "code_name", "type": "string", "source_column": "tb_codes.code_name" },
+        { "name": "sort_order", "type": "number", "source_column": "tb_codes.sort_order" },
+        { "name": "is_active", "type": "boolean", "source_column": "tb_codes.is_active" }
+      ]
+    },
+    {
+      "api_id": "API_CODE_03",
+      "route_key": "codes.saveGroup",
+      "name": "코드 그룹 등록/수정",
+      "method": "POST",
+      "url": "/api/codes/groups/save",
+      "access": "ADMIN",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_code_groups",
+      "request_fields": [
+        { "name": "isNew", "type": "boolean", "required": true, "source": "BODY" },
+        { "name": "groupId", "type": "string", "required": true, "source": "BODY" },
+        { "name": "name", "type": "string", "required": true, "source": "BODY" },
+        { "name": "description", "type": "string", "required": false, "source": "BODY" }
+      ],
+      "response_fields": []
+    },
+    {
+      "api_id": "API_CODE_04",
+      "route_key": "codes.deleteGroup",
+      "name": "코드 그룹 및 하위 코드 삭제",
+      "method": "POST",
+      "url": "/api/codes/groups/delete",
+      "access": "ADMIN",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_code_groups",
+      "request_fields": [
+        { "name": "groupId", "type": "string", "required": true, "source": "BODY" }
+      ],
+      "response_fields": []
+    },
+    {
+      "api_id": "API_CODE_05",
+      "route_key": "codes.saveCode",
+      "name": "코드 등록/수정",
+      "method": "POST",
+      "url": "/api/codes/save",
+      "access": "ADMIN",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_codes",
+      "request_fields": [
+        { "name": "isNew", "type": "boolean", "required": true, "source": "BODY" },
+        { "name": "groupId", "type": "string", "required": true, "source": "BODY" },
+        { "name": "codeId", "type": "string", "required": true, "source": "BODY" },
+        { "name": "name", "type": "string", "required": true, "source": "BODY" },
+        { "name": "sortOrder", "type": "number", "required": false, "source": "BODY" },
+        { "name": "active", "type": "boolean", "required": false, "source": "BODY" }
+      ],
+      "response_fields": []
+    },
+    {
+      "api_id": "API_CODE_06",
+      "route_key": "codes.deleteCode",
+      "name": "코드 삭제",
+      "method": "POST",
+      "url": "/api/codes/delete",
+      "access": "ADMIN",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_codes",
+      "request_fields": [
+        { "name": "groupId", "type": "string", "required": true, "source": "BODY" },
+        { "name": "codeId", "type": "string", "required": true, "source": "BODY" }
+      ],
+      "response_fields": []
+    }
+  ],
+  "ui_elements": [
+    {
+      "element_no": 1,
+      "element_id": "EL_01",
+      "name": "검색 입력",
+      "component_type": "vf.VInput",
+      "fields": [{ "key": "q", "label": "검색어", "type": "text" }]
+    },
+    {
+      "element_no": 2,
+      "element_id": "EL_02",
+      "name": "코드 그룹 그리드 & 툴바",
+      "component_type": "vf.VGrid",
+      "toolbar": "vf.VToolbar"
+    },
+    {
+      "element_no": 3,
+      "element_id": "EL_03",
+      "name": "하위 코드 그리드 & 툴바",
+      "component_type": "vf.VGrid",
+      "toolbar": "vf.VToolbar"
+    },
+    {
+      "element_no": 4,
+      "element_id": "EL_04",
+      "name": "그룹/코드 등록·수정 모달",
+      "component_type": "vf.VRecordForm"
+    }
+  ],
+  "validation_rules": [
+    { "field": "groupId", "condition": "!value || length > 31", "message": "그룹 ID는 필수이며 최대 31자입니다." },
+    { "field": "codeId", "condition": "!value || length > 30", "message": "코드 ID는 필수이며 최대 30자입니다." }
+  ],
+  "functional_event_rules": [
+    {
+      "badge_no": "①",
+      "event_name": "ON_SEARCH_GROUPS",
+      "trigger_element": "[data-action=\"search\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_CODE_01",
+      "description": "검색 조건으로 코드 그룹 목록을 조회한다."
+    },
+    {
+      "badge_no": "②",
+      "event_name": "ON_SELECT_GROUP",
+      "trigger_element": "[role=\"row\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_CODE_02",
+      "description": "그룹 선택 시 해당 그룹의 코드 목록을 조회하고 상세 툴바 버튼을 활성화한다."
+    },
+    {
+      "badge_no": "③",
+      "event_name": "ON_SAVE_GROUP",
+      "trigger_element": "[role=\"dialog\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_CODE_03",
+      "description": "코드 그룹을 신규 등록하거나 수정한다."
+    },
+    {
+      "badge_no": "④",
+      "event_name": "ON_DELETE_GROUP",
+      "trigger_element": "[role=\"alertdialog\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_CODE_04",
+      "description": "확인 모달 승인 후 코드 그룹과 하위 코드를 함께 삭제한다."
+    },
+    {
+      "badge_no": "⑤",
+      "event_name": "ON_SAVE_CODE",
+      "trigger_element": "[role=\"dialog\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_CODE_05",
+      "description": "선택된 그룹에 코드를 등록하거나 수정한다."
+    },
+    {
+      "badge_no": "⑥",
+      "event_name": "ON_DELETE_CODE",
+      "trigger_element": "[role=\"alertdialog\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_CODE_06",
+      "description": "확인 모달 승인 후 선택된 코드를 삭제한다."
+    }
+  ],
+  "test_scenarios": [
+    {
+      "scenario_id": "TS_01",
+      "name": "그룹 선택 → 하위 코드 추가·삭제 및 중복 ID 거부",
+      "covers_badges": ["①", "②", "③", "④", "⑤", "⑥"],
+      "steps": [
+        { "action": "CLICK", "selector": "[role=\"row\"]" },
+        { "action": "ASSERT_VISIBLE", "selector": "[role=\"dialog\"]" }
+      ]
+    }
+  ]
+}

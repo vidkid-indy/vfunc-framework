@@ -1,0 +1,222 @@
+{
+  "screen_id": "SCR_BRD_04",
+  "screen_code": "BRD_QNA_01",
+  "screen_name": "질문과 답변 (Q&A)",
+  "meta": {
+    "module": "BOARD",
+    "author": "vfunc",
+    "version": "1.0",
+    "updated_at": "2026-12-10",
+    "status": "IMPLEMENTED"
+  },
+  "layout": {
+    "base_template": "VSearchGridForm",
+    "search_bar": true,
+    "master_content": "GRID",
+    "detail_content": null,
+    "orientation": null
+  },
+  "roles_permitted": ["R_ADMIN", "R_USER", "R_DEV"],
+  "menu_registration": {
+    "menu_id": "qna",
+    "parent_menu_id": "content",
+    "menu_name": "menu.qna",
+    "program_id": "QnaForm",
+    "sort_order": 12,
+    "role_grants": [
+      { "role_id": "R_ADMIN", "can_read": true, "can_write": true, "can_delete": true },
+      { "role_id": "R_USER", "can_read": true, "can_write": false, "can_delete": false },
+      { "role_id": "R_DEV", "can_read": true, "can_write": false, "can_delete": false }
+    ]
+  },
+  "backend_apis": [
+    {
+      "api_id": "API_QNA_01",
+      "route_key": "auth.me",
+      "name": "현재 로그인 사용자 확인",
+      "method": "GET",
+      "url": "/api/auth/me",
+      "access": "USER",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_users",
+      "request_fields": [],
+      "response_fields": [
+        { "name": "user_id", "type": "string", "source_column": "tb_users.user_id" },
+        { "name": "roles", "type": "array", "source_column": "tb_user_roles.role_id" }
+      ]
+    },
+    {
+      "api_id": "API_QNA_02",
+      "route_key": "boards.search",
+      "name": "질문 목록 검색 (비밀글 본문 미포함)",
+      "method": "GET",
+      "url": "/api/boards",
+      "access": "USER",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_boards",
+      "request_fields": [
+        { "name": "type", "type": "string", "required": true, "source": "QUERY" },
+        { "name": "keyword", "type": "string", "required": false, "source": "QUERY" }
+      ],
+      "response_fields": [
+        { "name": "board_id", "type": "number", "source_column": "tb_boards.board_id" },
+        { "name": "title", "type": "string", "source_column": "tb_boards.title" },
+        { "name": "writer_name", "type": "string", "source_column": "tb_users.user_name" },
+        { "name": "is_secret", "type": "boolean", "source_column": "tb_boards.is_secret" },
+        { "name": "answered", "type": "boolean", "source_column": "DERIVED" },
+        { "name": "created_at", "type": "datetime", "source_column": "tb_boards.created_at" }
+      ]
+    },
+    {
+      "api_id": "API_QNA_03",
+      "route_key": "boards.get",
+      "name": "질문 상세 조회 (비밀글은 작성자·관리자만 허용)",
+      "method": "GET",
+      "url": "/api/boards/item",
+      "access": "USER",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_boards",
+      "request_fields": [
+        { "name": "id", "type": "number", "required": true, "source": "QUERY" }
+      ],
+      "response_fields": [
+        { "name": "board_id", "type": "number", "source_column": "tb_boards.board_id" },
+        { "name": "title", "type": "string", "source_column": "tb_boards.title" },
+        { "name": "content", "type": "string", "source_column": "tb_boards.content" },
+        { "name": "answer_content", "type": "string", "source_column": "tb_boards.answer_content" }
+      ]
+    },
+    {
+      "api_id": "API_QNA_04",
+      "route_key": "boards.save",
+      "name": "질문 등록/수정 (답변 전까지 작성자 수정 가능)",
+      "method": "POST",
+      "url": "/api/boards/save",
+      "access": "USER",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_boards",
+      "request_fields": [
+        { "name": "boardType", "type": "string", "required": true, "source": "BODY" },
+        { "name": "title", "type": "string", "required": true, "source": "BODY" },
+        { "name": "content", "type": "string", "required": true, "source": "BODY" },
+        { "name": "isSecret", "type": "boolean", "required": false, "source": "BODY" }
+      ],
+      "response_fields": [
+        { "name": "board_id", "type": "number", "source_column": "tb_boards.board_id" }
+      ]
+    },
+    {
+      "api_id": "API_QNA_05",
+      "route_key": "boards.delete",
+      "name": "질문 삭제 (작성자 또는 관리자)",
+      "method": "POST",
+      "url": "/api/boards/delete",
+      "access": "USER",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_boards",
+      "request_fields": [
+        { "name": "ids", "type": "array", "required": true, "source": "BODY" }
+      ],
+      "response_fields": []
+    },
+    {
+      "api_id": "API_QNA_06",
+      "route_key": "boards.answer",
+      "name": "관리자 답변 등록/수정",
+      "method": "POST",
+      "url": "/api/boards/answer",
+      "access": "ADMIN",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_boards",
+      "request_fields": [
+        { "name": "id", "type": "number", "required": true, "source": "BODY" },
+        { "name": "answer", "type": "string", "required": true, "source": "BODY" }
+      ],
+      "response_fields": []
+    }
+  ],
+  "ui_elements": [
+    {
+      "element_no": 1,
+      "element_id": "EL_01",
+      "name": "키워드 검색 바",
+      "component_type": "vf.VInput"
+    },
+    {
+      "element_no": 2,
+      "element_id": "EL_02",
+      "name": "질문 등록 버튼 툴바",
+      "component_type": "vf.VToolbar"
+    },
+    {
+      "element_no": 3,
+      "element_id": "EL_03",
+      "name": "질문 목록 그리드",
+      "component_type": "vf.VGrid"
+    },
+    {
+      "element_no": 4,
+      "element_id": "EL_04",
+      "name": "질문 작성·상세·답변 모달",
+      "component_type": "vf.VModal"
+    }
+  ],
+  "validation_rules": [
+    { "field": "title", "condition": "!value", "message": "제목을 입력하세요." },
+    { "field": "content", "condition": "!value", "message": "내용을 입력하세요(일반 텍스트)." },
+    { "field": "isSecret", "condition": "reader !== writer && !isAdmin", "message": "비밀글은 작성자와 관리자만 조회할 수 있습니다(403)." }
+  ],
+  "functional_event_rules": [
+    {
+      "badge_no": "①",
+      "event_name": "ON_SEARCH_QNA",
+      "trigger_element": "[data-action=\"search\"]",
+      "action_type": "API_CALL",
+      "target_api_ids": ["API_QNA_01", "API_QNA_02"],
+      "description": "질문 목록을 검색하여 그리드에 표시한다."
+    },
+    {
+      "badge_no": "②",
+      "event_name": "ON_VIEW_QNA",
+      "trigger_element": "[role=\"row\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_QNA_03",
+      "description": "행 클릭 시 상세 모달을 연다(비밀글 권한은 서버에서 검사)."
+    },
+    {
+      "badge_no": "③",
+      "event_name": "ON_SAVE_QNA",
+      "trigger_element": "[role=\"dialog\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_QNA_04",
+      "description": "질문을 등록하거나(비밀글 선택 가능) 답변 전 질문을 수정한다."
+    },
+    {
+      "badge_no": "④",
+      "event_name": "ON_ANSWER_QNA",
+      "trigger_element": "[role=\"dialog\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_QNA_06",
+      "description": "관리자가 상세 모달에서 답변을 등록한다."
+    },
+    {
+      "badge_no": "⑤",
+      "event_name": "ON_DELETE_QNA",
+      "trigger_element": "[role=\"alertdialog\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_QNA_05",
+      "description": "작성자(답변 전) 또는 관리자가 질문을 삭제한다."
+    }
+  ],
+  "test_scenarios": [
+    {
+      "scenario_id": "TS_01",
+      "name": "비밀 질문 등록 → 타 사용자 열람 차단 → 관리자 답변 → 작성자 확인",
+      "covers_badges": ["①", "②", "③", "④", "⑤"],
+      "steps": [
+        { "action": "ASSERT_VISIBLE", "selector": "[role=\"grid\"]" },
+        { "action": "ASSERT_VISIBLE", "selector": "[role=\"dialog\"]" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "screen_id": "SCR_ADM_02",
+  "screen_code": "ADM_USR_01",
+  "screen_name": "사용자 관리",
+  "meta": {
+    "module": "ADMIN",
+    "author": "vfunc",
+    "version": "1.0",
+    "updated_at": "2026-12-10",
+    "status": "IMPLEMENTED"
+  },
+  "layout": {
+    "base_template": "VSearchGridForm",
+    "search_bar": true,
+    "master_content": "GRID",
+    "detail_content": null,
+    "orientation": null
+  },
+  "roles_permitted": ["R_ADMIN"],
+  "menu_registration": {
+    "menu_id": "user",
+    "parent_menu_id": "admin",
+    "menu_name": "menu.user",
+    "program_id": "UserManageForm",
+    "sort_order": 4,
+    "role_grants": [
+      { "role_id": "R_ADMIN", "can_read": true, "can_write": true, "can_delete": true }
+    ]
+  },
+  "backend_apis": [
+    {
+      "api_id": "API_USR_01",
+      "route_key": "roles.list",
+      "name": "역할 목록 조회 (검색/모달 옵션)",
+      "method": "GET",
+      "url": "/api/roles",
+      "access": "USER",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_roles",
+      "request_fields": [],
+      "response_fields": [
+        { "name": "role_id", "type": "string", "source_column": "tb_roles.role_id" },
+        { "name": "role_name", "type": "string", "source_column": "tb_roles.role_name" }
+      ]
+    },
+    {
+      "api_id": "API_USR_02",
+      "route_key": "users.search",
+      "name": "사용자 목록 검색",
+      "method": "GET",
+      "url": "/api/users",
+      "access": "ADMIN",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_users",
+      "request_fields": [
+        { "name": "userId", "type": "string", "required": false, "source": "QUERY" },
+        { "name": "name", "type": "string", "required": false, "source": "QUERY" },
+        { "name": "status", "type": "string", "required": false, "source": "QUERY" },
+        { "name": "role", "type": "string", "required": false, "source": "QUERY" }
+      ],
+      "response_fields": [
+        { "name": "user_id", "type": "string", "source_column": "tb_users.user_id" },
+        { "name": "user_name", "type": "string", "source_column": "tb_users.user_name" },
+        { "name": "email", "type": "string", "source_column": "tb_users.email" },
+        { "name": "roles", "type": "array", "source_column": "tb_user_roles.role_id" },
+        { "name": "status", "type": "string", "source_column": "tb_users.status" },
+        { "name": "locked_until", "type": "datetime", "source_column": "tb_users.locked_until" },
+        { "name": "last_login_at", "type": "datetime", "source_column": "tb_users.last_login_at" }
+      ]
+    },
+    {
+      "api_id": "API_USR_03",
+      "route_key": "users.save",
+      "name": "사용자 등록/수정",
+      "method": "POST",
+      "url": "/api/users/save",
+      "access": "ADMIN",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_users",
+      "request_fields": [
+        { "name": "isNew", "type": "boolean", "required": true, "source": "BODY" },
+        { "name": "userId", "type": "string", "required": true, "source": "BODY" },
+        { "name": "password", "type": "string", "required": false, "source": "BODY" },
+        { "name": "name", "type": "string", "required": true, "source": "BODY" },
+        { "name": "email", "type": "string", "required": false, "source": "BODY" },
+        { "name": "status", "type": "string", "required": true, "source": "BODY" },
+        { "name": "roleIds", "type": "array", "required": false, "source": "BODY" }
+      ],
+      "response_fields": []
+    },
+    {
+      "api_id": "API_USR_04",
+      "route_key": "users.setStatus",
+      "name": "사용자 상태 일괄 변경 (승인 등)",
+      "method": "POST",
+      "url": "/api/users/status",
+      "access": "ADMIN",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_users",
+      "request_fields": [
+        { "name": "userIds", "type": "array", "required": true, "source": "BODY" },
+        { "name": "status", "type": "string", "required": true, "source": "BODY" }
+      ],
+      "response_fields": []
+    },
+    {
+      "api_id": "API_USR_05",
+      "route_key": "users.unlock",
+      "name": "잠긴 계정 일괄 잠금 해제",
+      "method": "POST",
+      "url": "/api/users/unlock",
+      "access": "ADMIN",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_users",
+      "request_fields": [
+        { "name": "userIds", "type": "array", "required": true, "source": "BODY" }
+      ],
+      "response_fields": []
+    },
+    {
+      "api_id": "API_USR_06",
+      "route_key": "users.delete",
+      "name": "사용자 일괄 삭제",
+      "method": "POST",
+      "url": "/api/users/delete",
+      "access": "ADMIN",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_users",
+      "request_fields": [
+        { "name": "userIds", "type": "array", "required": true, "source": "BODY" }
+      ],
+      "response_fields": []
+    }
+  ],
+  "ui_elements": [
+    {
+      "element_no": 1,
+      "element_id": "EL_01",
+      "name": "검색 바 (ID, 이름, 상태, 역할)",
+      "component_type": "vf.VHBox",
+      "fields": [
+        { "key": "userId", "label": "사용자 ID", "type": "text" },
+        { "key": "name", "label": "이름", "type": "text" },
+        { "key": "status", "label": "상태", "type": "select" },
+        { "key": "role", "label": "역할", "type": "select" }
+      ]
+    },
+    {
+      "element_no": 2,
+      "element_id": "EL_02",
+      "name": "그리드 툴바 (추가·수정·승인·잠금해제·삭제)",
+      "component_type": "vf.VToolbar"
+    },
+    {
+      "element_no": 3,
+      "element_id": "EL_03",
+      "name": "사용자 다중선택 그리드",
+      "component_type": "vf.VGrid"
+    },
+    {
+      "element_no": 4,
+      "element_id": "EL_04",
+      "name": "사용자 등록·수정 모달 (역할 VTransfer 포함)",
+      "component_type": "vf.VRecordForm"
+    }
+  ],
+  "validation_rules": [
+    { "field": "userId", "condition": "!value || length > 16", "message": "사용자 ID는 필수이며 최대 16자입니다." },
+    { "field": "password", "condition": "isNew && policyFail", "message": "신규 등록 시 비밀번호 정책을 충족해야 합니다." },
+    { "field": "userIds", "condition": "includes(self)", "message": "자기 자신의 계정은 삭제·잠금·강등할 수 없습니다(SELF)." }
+  ],
+  "functional_event_rules": [
+    {
+      "badge_no": "①",
+      "event_name": "ON_SEARCH_USERS",
+      "trigger_element": "[data-action=\"search\"]",
+      "action_type": "API_CALL",
+      "target_api_ids": ["API_USR_01", "API_USR_02"],
+      "description": "역할 목록을 로드하고 검색 조건에 맞는 사용자 목록을 그리드에 표시한다."
+    },
+    {
+      "badge_no": "②",
+      "event_name": "ON_SAVE_USER",
+      "trigger_element": "[role=\"dialog\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_USR_03",
+      "description": "사용자 등록·수정 모달 저장 시 개인정보 감사 로그를 함께 기록하고 목록을 갱신한다."
+    },
+    {
+      "badge_no": "③",
+      "event_name": "ON_APPROVE_USERS",
+      "trigger_element": "[data-action=\"approve\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_USR_04",
+      "description": "선택된 비활성/대기 사용자를 ACTIVE 상태로 일괄 승인한다."
+    },
+    {
+      "badge_no": "④",
+      "event_name": "ON_UNLOCK_USERS",
+      "trigger_element": "[data-action=\"unlock\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_USR_05",
+      "description": "선택된 잠금 계정의 잠금을 일괄 해제한다."
+    },
+    {
+      "badge_no": "⑤",
+      "event_name": "ON_DELETE_USERS",
+      "trigger_element": "[role=\"alertdialog\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_USR_06",
+      "description": "확인 모달 승인 후 선택된 사용자를 삭제한다(본인 계정 및 마지막 관리자는 서버가 거부)."
+    }
+  ],
+  "test_scenarios": [
+    {
+      "scenario_id": "TS_01",
+      "name": "사용자 검색·추가·승인·잠금해제·삭제 및 본인 삭제 차단",
+      "covers_badges": ["①", "②", "③", "④", "⑤"],
+      "steps": [
+        { "action": "ASSERT_VISIBLE", "selector": "[role=\"grid\"]" },
+        { "action": "ASSERT_VISIBLE", "selector": "[role=\"dialog\"]" }
+      ]
+    }
+  ]
+}

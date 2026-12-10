@@ -10,7 +10,8 @@
     "test:backend": "node --test --test-concurrency=1 \"backend/test/e2e/*.backend.mjs\"",
     "test:backend:all": "node tools/e2e/run-backend-all.mjs",
     "check:design": "node tools/design-check.mjs frontend --tokens vendor/vfunc/vfunc.tokens.css",
-    "check:specs": "node tools/validate-vui-specs.mjs"
+    "check:specs": "node tools/validate-vui-specs.mjs",
+    "test:tools": "node --test \"tools/*.test.mjs\""
   },
   "devDependencies": {
     "playwright": "1.63.0"

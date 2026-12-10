@@ -7,7 +7,7 @@ import { call } from '../api/client.js';
 import { label } from '../i18n.js';
 import { notify } from '../common/notify.js';
 import { describe } from '../common/errors.js';
-import { exportRows } from '../common/excel.js';
+import { exportRows, ExcelIconButtons } from '../common/excel.js';
 
 export class AccessLogForm extends vf.VSearchGridForm {
   onInit() {
@@ -23,7 +23,8 @@ export class AccessLogForm extends vf.VSearchGridForm {
     this.actionField = new vf.VSelect({ label: vf.t('accesslog.action'), name: 'action', placeholder: vf.t('common.all'), options: this.actions.map((a) => ({ value: a, label: a })) });
     this.fields = new vf.VHBox({ gap: 'sm', wrap: true });
     [this.fromField, this.toField, this.userField, this.actionField].forEach((c) => this.fields.add(c));
-    this.bar = new vf.VToolbar({ items: [{ key: 'export', label: vf.t('common.exportExcel'), onClick: () => this.exportList() }] });
+    this.bar = new vf.VToolbar({ items: [] });
+    this.bar.add(new ExcelIconButtons({ onExport: () => this.exportList() }), 'end');
   }
 
   getSearchFields() { return this.fields; }

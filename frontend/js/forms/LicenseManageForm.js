@@ -8,7 +8,7 @@ import { label } from '../i18n.js';
 import { notify } from '../common/notify.js';
 import { describe } from '../common/errors.js';
 import { confirmAction } from '../common/confirm.js';
-import { exportRows } from '../common/excel.js';
+import { exportRows, ExcelIconButtons } from '../common/excel.js';
 import { editRecord } from '../dialogs/RecordForm.js';
 import { SelectGridForm } from './SelectGridForm.js';
 
@@ -27,8 +27,8 @@ export class LicenseManageForm extends SelectGridForm {
       buttons.push({ key: 'edit', label: vf.t('common.edit'), disabled: true, busy: false, onClick: () => this.edit(false) });
       buttons.push({ key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, busy: false, onClick: () => this.removeRows() });
     }
-    buttons.push({ key: 'export', label: vf.t('common.exportExcel'), onClick: () => this.exportList() });
     this.bar = new vf.VToolbar({ items: buttons });
+    this.bar.add(new ExcelIconButtons({ onExport: () => this.exportList() }), 'end');
   }
 
   getSearchFields() { return this.queryField; }

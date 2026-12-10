@@ -12,7 +12,7 @@ import { label } from '../i18n.js';
 import { notify } from '../common/notify.js';
 import { describe } from '../common/errors.js';
 import { confirmAction } from '../common/confirm.js';
-import { exportRows } from '../common/excel.js';
+import { exportRows, ExcelIconButtons } from '../common/excel.js';
 import { editRecord } from '../dialogs/RecordForm.js';
 import { openDialog } from '../dialogs/openDialog.js';
 import { ImportBody } from '../dialogs/ImportBody.js';
@@ -31,27 +31,16 @@ const COLUMNS = [
 
 /** Top pane of the API splitter: title + compact Excel export/import icon buttons right above the master table. */
 class MasterGridPane extends vf.VClass {
-  delegates() {
-    return { 'click export-excel': 'onExport', 'click import-excel': 'onImport' };
+  makeControls() {
+    this.excelTools = new ExcelIconButtons({ onExport: this.props.onExport, onImport: this.props.onImport });
+    this.add(this.excelTools, 'tools');
   }
 
-  onExport() { this.props.onExport(); }
-  onImport() { this.props.onImport(); }
-
   template() {
-    const exportLabel = vf.t('common.exportExcel');
-    const importLabel = vf.t('api.importExcel');
     return vf.html`<div class="sf-pane">
       <div class="sf-pane__head">
         <span class="sf-pane__title">${this.props.title}</span>
-        <div class="sf-pane__tools">
-          <button type="button" class="sf-icon-btn sf-icon-btn--excel" data-action="export-excel" aria-label="${exportLabel}" title="${exportLabel}">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2"/><path d="M4.2 5.2l2.6 5.6M6.8 5.2l-2.6 5.6"/><path d="M10.5 5v5.8M8.8 9.1l1.7 1.7 1.7-1.7"/></svg>
-          </button>
-          <button type="button" class="sf-icon-btn sf-icon-btn--excel" data-action="import-excel" aria-label="${importLabel}" title="${importLabel}">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2"/><path d="M4.2 5.2l2.6 5.6M6.8 5.2l-2.6 5.6"/><path d="M10.5 10.8V5M8.8 6.7L10.5 5l1.7 1.7"/></svg>
-          </button>
-        </div>
+        ${this.slot('tools')}
       </div>
       ${this.slot('grid')}
     </div>`;

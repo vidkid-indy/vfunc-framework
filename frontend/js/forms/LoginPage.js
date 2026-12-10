@@ -13,6 +13,8 @@ import { register } from '../dialogs/RegisterBody.js';
 import { forgotPassword } from '../dialogs/ForgotBody.js';
 import { showSysMessage } from '../dialogs/SysMessageBody.js';
 import { showLicenses } from '../dialogs/LicenseNoticeBody.js';
+import { openDialog } from '../dialogs/openDialog.js';
+import { PostViewBody } from '../dialogs/PostViewBody.js';
 
 /** Signs in; a refusal is put into the words of the sample (the form shows userMessage). */
 async function signIn(credentials) {
@@ -74,9 +76,24 @@ export class LoginPage extends vf.VClass {
     this.setState({ notices, faq });
   }
 
+  delegates() {
+    return { 'click open-post': 'onOpenPost' };
+  }
+
+  async onOpenPost(e) {
+    e.event.preventDefault();
+    const el = e.target;
+    const kind = el.getAttribute('data-kind');
+    const id = Number(el.getAttribute('data-id'));
+    const rows = kind === 'faq' ? this.state.faq : this.state.notices;
+    const post = (rows || []).find((r) => Number(r.board_id) === id);
+    if (!post) return;
+    await openDialog(PostViewBody, { post: Object.assign({ view_count: 0 }, post, { can_write: false, can_answer: false }) }, { title: post.title, size: 'lg' });
+  }
+
   template(state) {
-    const list = (rows) => (rows.length
-      ? vf.html`<ul class="sf-login__list">${rows.map((r) => vf.html`<li>${r.title}</li>`)}</ul>`
+    const list = (rows, kind) => (rows.length
+      ? vf.html`<ul class="sf-login__list">${rows.map((r) => vf.html`<li><a href="#post-${r.board_id}" class="sf-link sf-login__item" data-action="open-post" data-kind="${kind}" data-id="${r.board_id}">${r.title}</a></li>`)}</ul>`
       : vf.html`<p class="sf-login__none">${vf.t('common.none')}</p>`);
     return vf.html`<div class="sf-login">
       <header class="sf-login__header"><h1 class="sf-login__title">${vf.t('app.title')}</h1><div class="sf-login__tools">${this.slot('theme')}${this.slot('language')}</div></header>
@@ -87,8 +104,8 @@ export class LoginPage extends vf.VClass {
             <div class="sf-login__chips">${DEMO_ACCOUNTS.map((a, i) => this.slot('demo' + i))}</div></section>` : ''}
         </div>
         <div class="sf-login__side">
-          <section class="sf-login__panel" data-ref="notices"><h3 class="sf-login__subheading">${vf.t('login.notices')}</h3>${list(state.notices)}</section>
-          <section class="sf-login__panel" data-ref="faq"><h3 class="sf-login__subheading">${vf.t('login.faq')}</h3>${list(state.faq)}</section>
+          <section class="sf-login__panel" data-ref="notices"><h3 class="sf-login__subheading">${vf.t('login.notices')}</h3>${list(state.notices, 'notices')}</section>
+          <section class="sf-login__panel" data-ref="faq"><h3 class="sf-login__subheading">${vf.t('login.faq')}</h3>${list(state.faq, 'faq')}</section>
         </div>
       </div>
       <footer class="sf-login__footer">${this.slot('terms')}${this.slot('privacy')}${this.slot('licenses')}</footer>

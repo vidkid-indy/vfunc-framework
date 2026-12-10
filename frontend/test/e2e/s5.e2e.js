@@ -213,3 +213,30 @@ test('pilot baseline features: version history in terms/privacy, signed-in shell
   await page.waitForSelector('[role="dialog"]', { state: 'detached' });
   assert.deepEqual(problems, []);
 });
+
+test('dashboard cards and notices are clickable on both the login page and the dashboard', async () => {
+  // 1. Login page notice & FAQ click opens read-only post dialog.
+  await page.locator('[data-ref="notices"] [data-action="open-post"]').first().click();
+  await dialog().locator('[data-ref="text"]').waitFor();
+  assert.match(await dialog().locator('[data-ref="text"]').innerText(), /mock database|vfunc\.js/i);
+  await dialog().getByRole('button', { name: 'Close', exact: true }).last().click();
+  await page.waitForSelector('[role="dialog"]', { state: 'detached' });
+
+  await page.locator('[data-ref="faq"] [data-action="open-post"]').first().click();
+  await dialog().locator('[data-ref="text"]').waitFor();
+  await dialog().getByRole('button', { name: 'Close', exact: true }).last().click();
+  await page.waitForSelector('[role="dialog"]', { state: 'detached' });
+
+  // 2. Dashboard recent notice click opens post dialog, stat card click navigates to its screen.
+  await signIn('admin', 'Admin!2345');
+  await page.waitForSelector('main [data-action="go"][data-route="/notice"]');
+  await page.locator('main [role="option"]').first().click();
+  await dialog().locator('[data-ref="text"]').waitFor();
+  await dialog().getByRole('button', { name: 'Close', exact: true }).last().click();
+  await page.waitForSelector('[role="dialog"]', { state: 'detached' });
+
+  await page.locator('main [data-action="go"][data-route="/notice"]').click();
+  await page.waitForSelector('main h2:has-text("Notices")');
+  assert.equal(await page.evaluate(() => window.location.hash), '#/notice');
+  assert.deepEqual(problems, []);
+});

@@ -178,3 +178,32 @@ body {
   flex-wrap: wrap;
   gap: var(--vf-space-2);
 }
+
+/* Clickable dashboard stat cards & login post links (upstream UP-007). */
+.sf-card-link {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  border-radius: var(--vf-radius-md);
+}
+.sf-card-link .vf-stat-card {
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+.sf-card-link:hover .vf-stat-card,
+.sf-card-link:focus-visible .vf-stat-card {
+  border-color: var(--vf-color-primary);
+  box-shadow: var(--vf-shadow-2);
+}
+.sf-card-link:focus-visible {
+  outline: 2px solid var(--vf-color-primary);
+  outline-offset: 2px;
+}
+.sf-login__item {
+  text-align: start;
+}

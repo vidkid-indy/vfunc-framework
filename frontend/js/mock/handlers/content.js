@@ -75,7 +75,7 @@ export const content = {
     const kind = String(type);
     if (['NOTICE', 'FAQ', 'FREE'].indexOf(kind) < 0) return []; // the questions are not public
     if (kind === 'FREE') requireUser(session);
-    return db.query('SELECT board_id, board_type, category, title, writer_name, created_at FROM tb_boards WHERE board_type = ? AND is_deleted = 0 AND is_secret = 0 ORDER BY board_id DESC LIMIT ?',
+    return db.query('SELECT board_id, board_type, category, title, content, writer_name, view_count, created_at FROM tb_boards WHERE board_type = ? AND is_deleted = 0 AND is_secret = 0 ORDER BY board_id DESC LIMIT ?',
       [kind, Math.max(1, Math.min(20, Number(limit) || 5))]);
   },
 

@@ -44,7 +44,7 @@ public interface ContentMapper {
             + "FROM tb_licenses WHERE is_active = 1 ORDER BY library_name")
     List<Map<String, Object>> publicLicenses();
 
-    @Select("SELECT board_id, board_type, category, title, writer_name, "
+    @Select("SELECT board_id, board_type, category, title, content, writer_name, view_count, "
             + "created_at FROM tb_boards "
             + "WHERE board_type = #{type} AND is_deleted = 0 AND is_secret = 0 ORDER BY board_id DESC LIMIT #{limit}")
     List<Map<String, Object>> latest(@Param("type") String type, @Param("limit") int limit);

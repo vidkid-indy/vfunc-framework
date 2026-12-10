@@ -228,3 +228,49 @@ body {
   background: var(--vf-color-text-muted);
   border-radius: var(--vf-radius-sm);
 }
+
+/* Pane header with compact icon action buttons (e.g. Excel export/import above master grid). */
+.sf-pane {
+  display: grid;
+  gap: var(--vf-space-2);
+}
+.sf-pane__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vf-space-2);
+}
+.sf-pane__title {
+  font-size: var(--vf-font-size-sm);
+  font-weight: 600;
+  color: var(--vf-color-text);
+}
+.sf-pane__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--vf-space-1);
+}
+.sf-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.85rem;
+  block-size: 1.85rem;
+  padding: 0;
+  background: var(--vf-color-surface);
+  color: var(--vf-color-text);
+  border: 1px solid var(--vf-color-border);
+  border-radius: var(--vf-radius-sm);
+  cursor: pointer;
+}
+.sf-icon-btn:hover {
+  background: var(--vf-color-surface-muted);
+  border-color: var(--vf-color-border-strong);
+}
+.sf-icon-btn:focus-visible {
+  outline: 2px solid var(--vf-color-primary);
+  outline-offset: 2px;
+}
+.sf-icon-btn--excel {
+  color: var(--vf-color-success);
+}

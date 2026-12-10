@@ -432,6 +432,7 @@
     "change": "Kind of change",
     "changeLog": "Change note",
     "changeHint": "Needed when the version changes.",
+    "listTitle": "API list",
     "historyTitle": "Change history",
     "resizeBar": "Resize API list and history panels",
     "by": "By",

@@ -29,6 +29,35 @@ const COLUMNS = [
   ['status', 'api.status'], ['devStatus', 'api.devStatus'], ['developerId', 'api.developer'], ['usedInForms', 'api.forms'], ['description', 'api.description']
 ];
 
+/** Top pane of the API splitter: title + compact Excel export/import icon buttons right above the master table. */
+class MasterGridPane extends vf.VClass {
+  delegates() {
+    return { 'click export-excel': 'onExport', 'click import-excel': 'onImport' };
+  }
+
+  onExport() { this.props.onExport(); }
+  onImport() { this.props.onImport(); }
+
+  template() {
+    const exportLabel = vf.t('common.exportExcel');
+    const importLabel = vf.t('api.importExcel');
+    return vf.html`<div class="sf-pane">
+      <div class="sf-pane__head">
+        <span class="sf-pane__title">${this.props.title}</span>
+        <div class="sf-pane__tools">
+          <button type="button" class="sf-icon-btn sf-icon-btn--excel" data-action="export-excel" aria-label="${exportLabel}" title="${exportLabel}">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2"/><path d="M4.2 5.2l2.6 5.6M6.8 5.2l-2.6 5.6"/><path d="M10.5 5v5.8M8.8 9.1l1.7 1.7 1.7-1.7"/></svg>
+          </button>
+          <button type="button" class="sf-icon-btn sf-icon-btn--excel" data-action="import-excel" aria-label="${importLabel}" title="${importLabel}">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2"/><path d="M4.2 5.2l2.6 5.6M6.8 5.2l-2.6 5.6"/><path d="M10.5 10.8V5M8.8 6.7L10.5 5l1.7 1.7"/></svg>
+          </button>
+        </div>
+      </div>
+      ${this.slot('grid')}
+    </div>`;
+  }
+}
+
 export class ApiManageForm extends vf.VSearchBodyForm {
   onInit() {
     return { title: label('menu.api') };
@@ -50,17 +79,17 @@ export class ApiManageForm extends vf.VSearchBodyForm {
       { key: 'edit', label: vf.t('common.edit'), disabled: true, busy: false, onClick: () => this.edit(false) }
     ];
     if (this.admin) buttons.push({ key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, busy: false, onClick: () => this.removeRows() });
-    buttons.push({ key: 'export', label: vf.t('common.exportExcel'), onClick: () => this.exportList() });
-    buttons.push({ key: 'import', label: vf.t('api.importExcel'), busy: false, onClick: () => this.importFile() });
     buttons.push({ key: 'routes', label: vf.t('api.fromRoutes'), onClick: () => this.fromRoutes() });
     this.bar = new vf.VToolbar({ items: buttons });
     this.masterGrid = new vf.VGrid({ columns: this.getMasterGridColumns(), data: [], pageSize: 8, selectable: 'single', emptyText: vf.t('common.none') });
     this.detailGrid = new vf.VGrid({ columns: this.getDetailGridColumns(), data: [], pageSize: 8, emptyText: vf.t('common.none') });
     this.masterGrid.on('select', () => this.follow());
+    this.masterPane = new MasterGridPane({ title: vf.t('api.listTitle'), onExport: () => this.exportList(), onImport: () => this.importFile() });
+    this.masterPane.add(this.masterGrid, 'grid');
     this.detailFrame = new vf.VFrame({ title: vf.t('api.historyTitle'), scroll: false });
     this.detailFrame.add(this.detailGrid, 'body', { keep: true });
     this.splitter = new vf.VSplitter({ orientation: 'vertical', ratio: 0.58, min: 0.2, label: vf.t('api.resizeBar') });
-    this.splitter.add(this.masterGrid, 'first');
+    this.splitter.add(this.masterPane, 'first');
     this.splitter.add(this.detailFrame, 'second');
   }
 

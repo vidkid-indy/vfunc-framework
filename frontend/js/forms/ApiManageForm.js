@@ -29,9 +29,9 @@ const COLUMNS = [
   ['status', 'api.status'], ['devStatus', 'api.devStatus'], ['developerId', 'api.developer'], ['usedInForms', 'api.forms'], ['description', 'api.description']
 ];
 
-export class ApiManageForm extends vf.VSearchGridGridForm {
+export class ApiManageForm extends vf.VSearchBodyForm {
   onInit() {
-    return { title: label('menu.api'), pageSize: 8, selectable: 'single', split: 'horizontal' };
+    return { title: label('menu.api') };
   }
 
   async makeControls() {
@@ -54,10 +54,40 @@ export class ApiManageForm extends vf.VSearchGridGridForm {
     buttons.push({ key: 'import', label: vf.t('api.importExcel'), busy: false, onClick: () => this.importFile() });
     buttons.push({ key: 'routes', label: vf.t('api.fromRoutes'), onClick: () => this.fromRoutes() });
     this.bar = new vf.VToolbar({ items: buttons });
+    this.masterGrid = new vf.VGrid({ columns: this.getMasterGridColumns(), data: [], pageSize: 8, selectable: 'single', emptyText: vf.t('common.none') });
+    this.detailGrid = new vf.VGrid({ columns: this.getDetailGridColumns(), data: [], pageSize: 8, emptyText: vf.t('common.none') });
+    this.masterGrid.on('select', () => this.follow());
+    this.detailFrame = new vf.VFrame({ title: vf.t('api.historyTitle'), scroll: false });
+    this.detailFrame.add(this.detailGrid, 'body', { keep: true });
+    this.splitter = new vf.VSplitter({ orientation: 'vertical', ratio: 0.58, min: 0.2, label: vf.t('api.resizeBar') });
+    this.splitter.add(this.masterGrid, 'first');
+    this.splitter.add(this.detailFrame, 'second');
   }
 
   getSearchFields() { return this.fields; }
   getBodyButtonsLayout() { return this.bar; }
+  getBodyLayout() { return this.splitter; }
+
+  async refreshControls() {
+    await this.refreshMasterGrid();
+    await this.follow();
+  }
+
+  async onReset() {
+    this.queryField.setValue('');
+    this.groupField.setValue('');
+    this.statusField.setValue('');
+    this.devStatusField.setValue('');
+    await this.reload();
+  }
+
+  async refreshMasterGrid() {
+    this.masterGrid.setData(await this.getMasterGridData());
+  }
+
+  async refreshDetailGrid() {
+    this.detailGrid.setData(await this.getDetailGridData());
+  }
 
   getMasterGridColumns() {
     return [

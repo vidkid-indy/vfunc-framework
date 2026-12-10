@@ -207,3 +207,24 @@ body {
 .sf-login__item {
   text-align: start;
 }
+
+/* Vertical master-detail resizable splitter sizing & drag handle affordance (upstream UP-008). */
+.v-layout-form .v-splitter[data-orientation="vertical"] {
+  block-size: clamp(28rem, calc(100dvh - 17rem), 56rem);
+}
+.v-layout-form .v-splitter[data-orientation="vertical"] > .v-splitter__bar {
+  position: relative;
+  margin-block: var(--vf-space-1);
+  border-radius: var(--vf-radius-sm);
+}
+.v-layout-form .v-splitter[data-orientation="vertical"] > .v-splitter__bar::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 3rem;
+  block-size: 2px;
+  transform: translate(-50%, -50%);
+  background: var(--vf-color-text-muted);
+  border-radius: var(--vf-radius-sm);
+}

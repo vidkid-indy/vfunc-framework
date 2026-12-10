@@ -432,6 +432,8 @@
     "change": "변경 종류",
     "changeLog": "변경 내용",
     "changeHint": "버전을 바꿀 때 필요합니다.",
+    "historyTitle": "변경 이력",
+    "resizeBar": "API 목록과 변경 이력 영역 크기 조절",
     "by": "바꾼 사람",
     "at": "시각",
     "deleteHint": "API와 그 이력이 지워집니다.",

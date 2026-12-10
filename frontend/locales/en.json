@@ -432,6 +432,8 @@
     "change": "Kind of change",
     "changeLog": "Change note",
     "changeHint": "Needed when the version changes.",
+    "historyTitle": "Change history",
+    "resizeBar": "Resize API list and history panels",
     "by": "By",
     "at": "When",
     "deleteHint": "The API and its history are deleted.",

@@ -369,6 +369,14 @@ test('licenses: one is added, and the list goes to a real .xlsx file that SheetJ
 test('the API list: the history follows the chosen API, a new API is added and changed, the routes of the front end are added, and an Excel file is exported and imported', async () => {
   await admin('APIs');
   await rowCount(5);
+  // Top-bottom resizable splitter bar exists and adjusts ratio via keyboard.
+  const bar = page.locator('main [role="separator"][data-action="split"]');
+  await bar.waitFor();
+  assert.equal(await bar.getAttribute('aria-orientation'), 'horizontal');
+  const beforeRatio = Number(await bar.getAttribute('aria-valuenow'));
+  await bar.focus();
+  await page.keyboard.press('ArrowDown');
+  assert.ok(Number(await bar.getAttribute('aria-valuenow')) > beforeRatio, 'splitter bar resizes vertical panes');
   await page.locator('main [data-action="select-row"][data-value="API_AUTH_LOGIN"]').check();
   await page.waitForFunction(() => document.querySelectorAll('main [data-action="row"]').length === 6);
   assert.equal(await page.isVisible('main td:has-text("First version")'), true, 'the history of the chosen API');

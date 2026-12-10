@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: Apache-2.0
+//
+// The screens that come in later steps of the sample (S2 to S4) open as a short page, so that the menu,
+// the routes and the permissions can be tried now. The step of each program is in STEPS.
+
+import { label } from '../i18n.js';
+
+/** The step of the sample that builds each screen. */
+const STEPS = {
+};
+
+/** @param {string} program - a class name of tb_menus.program_id; @param {string} menuName - its dictionary key */
+export function placeholderFor(program, menuName) {
+  return class extends vf.VSingleBodyForm {
+    onInit() {
+      return { title: label(menuName) };
+    }
+
+    getBodyLayout() {
+      return new vf.VEmptyState({ title: label(menuName), description: vf.t('screen.later', { step: STEPS[program] || 'S2' }) });
+    }
+  };
+}
+
+/** The screen for a path that is not a route (layer 3 VErrorForm). */
+export class NotFoundForm extends vf.VErrorForm {
+  onInit() {
+    return { status: 404, message: vf.t('screen.notFound') };
+  }
+}
+
+/** The screen canEnter sends to. The server refuses the data in any case. */
+export class DeniedForm extends vf.VErrorForm {
+  onInit() {
+    return { status: 403, message: vf.t('screen.denied') };
+  }
+}

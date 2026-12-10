@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Everything comes from this site: the third-party code (sql.js, SunEditor, SheetJS) is in vendor/ with its
+       license, so the page also runs without a network. 'wasm-unsafe-eval' lets the browser compile the
+       WebAssembly of sql.js; style-src-attr lets SunEditor use style attributes. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>SimpleFrontend01</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./vendor/vfunc/vfunc.tokens.css">
+  <link rel="stylesheet" href="./vendor/vfunc/vfunc-ui.css">
+  <link rel="stylesheet" href="./vendor/vfunc/vfunc-class.css">
+  <!-- SunEditor (the HTML editor of the posts) is not part of vfunc: a copy of 2.47.12 in vendor/. -->
+  <link rel="stylesheet" href="./vendor/suneditor/suneditor.min.css">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="./vendor/vfunc/vfunc.js"></script>
+  <script src="./vendor/vfunc/vfunc-ui.js"></script>
+  <script src="./vendor/vfunc/vfunc-ui-data.js"></script>
+  <script src="./vendor/vfunc/vfunc-ui.locale.ko.js"></script>
+  <script src="./vendor/vfunc/vfunc-class.js"></script>
+  <script src="./vendor/vfunc/vfunc-class-auth.js"></script>
+  <script src="./vendor/vfunc/vfunc-class-data.js"></script>
+  <script src="./vendor/vfunc/vfunc-class.locale.ko.js"></script>
+  <script src="./vendor/suneditor/suneditor.min.js"></script>
+  <script src="./vendor/vfunc/vfunc-editor-sun.js"></script>
+  <script src="./vendor/vfunc/vfunc-class-thirdparty.js"></script>
+  <script src="./vendor/sql.js/sql-wasm.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

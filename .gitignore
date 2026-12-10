@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Test and build artifacts
+test-results/
+playwright-report/
+coverage/
+*.tgz
+
+# Backend (Gradle) output
+backend/build/
+backend/.gradle/
+backend/bin/
+
+# Environment and secrets — never commit (CLAUDE.md rule 25)
+.env
+.env.*
+*.pem
+*.key
+
+# Maintainer-only documents and rules (private, not in public repository)
+internal/
+
+# Local agent settings (personal permissions, paths)
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp

@@ -1,0 +1,18 @@
+{
+  "name": "vfunc-product-simple",
+  "version": "0.1.0",
+  "description": "Full-stack admin and business application built on vfunc.js layer 3 (no-build Vanilla JS) and Spring Boot + MyBatis.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:e2e": "node --test --test-concurrency=1 \"frontend/test/e2e/*.e2e.js\"",
+    "test:backend": "node --test --test-concurrency=1 \"backend/test/e2e/*.backend.mjs\"",
+    "test:backend:all": "node tools/e2e/run-backend-all.mjs",
+    "check:design": "node tools/design-check.mjs frontend --tokens vendor/vfunc/vfunc.tokens.css",
+    "check:specs": "node tools/validate-vui-specs.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

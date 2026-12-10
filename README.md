@@ -71,7 +71,7 @@ Demo accounts (`demo` profile only — refused outside `demo`):
 ### 2. Docker Compose (App + MariaDB 11.4 + Redis 7)
 ```bash
 cp .env.example .env
-# Edit .env and set a 32+ character SIMPLEBACKEND_SECRET and DB passwords
+# Edit .env and set a 32+ character VFUNC_SECRET and DB passwords
 docker compose up --build
 ```
 Open `http://localhost:8080/`.

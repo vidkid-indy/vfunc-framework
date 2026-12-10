@@ -13,6 +13,6 @@ server:
     session:
       cookie:
         secure: false
-simplebackend:
+vfunc:
   mail:
     mode: outbox

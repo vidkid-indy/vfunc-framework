@@ -6,7 +6,7 @@ Please do not open a public issue for security vulnerabilities. Report them priv
 
 ## Security Design
 
-- Default-deny API access (`backend/src/main/java/vfunc/simplebackend/api/Calls.java`).
+- Default-deny API access (`backend/src/main/java/vfunc/framework/api/Calls.java`).
 - HttpOnly, SameSite=Strict session cookies (no auth tokens in `localStorage`).
 - CSRF protection via custom header, JSON content type, and same-origin checks (`ApiGuardFilter`).
 - Strict CSP without `'unsafe-inline'` in `script-src`.

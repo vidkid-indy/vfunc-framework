@@ -42,6 +42,7 @@ const MENUS = [
   ['sysmessage', 'system', 'menu.sysmessage', 'SysMessageForm'],
   ['dictionary', 'system', 'menu.dictionary', 'DictionaryForm'],
   ['license', 'system', 'menu.license', 'LicenseManageForm'],
+  ['file', 'system', 'menu.file', 'FileManageForm'],
   ['ops', null, 'menu.ops', null],
   ['api', 'ops', 'menu.api', 'ApiManageForm'],
   ['batch', 'ops', 'menu.batch', 'BatchManageForm'],
@@ -78,6 +79,7 @@ const DICTIONARY = [
   ['menu.sysmessage', 'System messages', '시스템 문구'],
   ['menu.dictionary', 'Dictionary', '다국어 사전'],
   ['menu.license', 'Licenses', '라이선스'],
+  ['menu.file', 'Files', '첨부파일'],
   ['menu.ops', 'Operations', '운영'],
   ['menu.api', 'APIs', 'API 관리'],
   ['menu.batch', 'Batch jobs', '배치 작업'],
@@ -163,7 +165,7 @@ const LICENSES = [
 const day = (offset) => new Date(Date.now() + offset * 86400000).toISOString().slice(0, 10);
 
 const BOARDS = [
-  ['NOTICE', 'GENERAL', 'Welcome to SimpleFrontend01', 'This is a sample site built on vfunc.js layer 3. Every list, form and editor here talks to a mock server in the page.', 'admin', 'Ada Admin', 0, 1, day(-1), day(90)],
+  ['NOTICE', 'GENERAL', 'Welcome to vfunc-framework', 'This is a sample site built on vfunc.js layer 3. Every list, form and editor here talks to a mock server in the page.', 'admin', 'Ada Admin', 0, 1, day(-1), day(90)],
   ['NOTICE', 'MAINTENANCE', 'Planned maintenance', 'The mock database is rebuilt on every page load, so nothing you change stays after a reload.', 'admin', 'Ada Admin', 0, 0, null, null],
   ['FREE', null, 'How do I add a screen?', 'Make a class on the closest layout template and add a menu row.', 'user', 'Una User', 0, 0, null, null],
   ['FREE', null, 'Tips for the grid', 'Give each row an id; the grid keeps selections by it.', 'dev', 'Dev Developer', 0, 0, null, null],

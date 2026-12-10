@@ -28,12 +28,13 @@ INSERT INTO tb_menus (menu_id, parent_id, menu_name, program_id, sort_order) VAL
   ('sysmessage', 'system', 'menu.sysmessage', 'SysMessageForm', 16),
   ('dictionary', 'system', 'menu.dictionary', 'DictionaryForm', 17),
   ('license', 'system', 'menu.license', 'LicenseManageForm', 18),
-  ('ops', NULL, 'menu.ops', NULL, 19),
-  ('api', 'ops', 'menu.api', 'ApiManageForm', 20),
-  ('batch', 'ops', 'menu.batch', 'BatchManageForm', 21),
-  ('dbmigration', 'ops', 'menu.dbmigration', 'DbMigrationForm', 22),
-  ('accesslog', 'ops', 'menu.accesslog', 'AccessLogForm', 23),
-  ('menulog', 'ops', 'menu.menulog', 'MenuLogForm', 24);
+  ('file', 'system', 'menu.file', 'FileManageForm', 19),
+  ('ops', NULL, 'menu.ops', NULL, 20),
+  ('api', 'ops', 'menu.api', 'ApiManageForm', 21),
+  ('batch', 'ops', 'menu.batch', 'BatchManageForm', 22),
+  ('dbmigration', 'ops', 'menu.dbmigration', 'DbMigrationForm', 23),
+  ('accesslog', 'ops', 'menu.accesslog', 'AccessLogForm', 24),
+  ('menulog', 'ops', 'menu.menulog', 'MenuLogForm', 25);
 
 INSERT INTO tb_role_menus (role_id, menu_id, can_read, can_write, can_delete) VALUES
   ('R_ADMIN', 'home', 1, 1, 1),
@@ -54,6 +55,7 @@ INSERT INTO tb_role_menus (role_id, menu_id, can_read, can_write, can_delete) VA
   ('R_ADMIN', 'sysmessage', 1, 1, 1),
   ('R_ADMIN', 'dictionary', 1, 1, 1),
   ('R_ADMIN', 'license', 1, 1, 1),
+  ('R_ADMIN', 'file', 1, 1, 1),
   ('R_ADMIN', 'ops', 1, 1, 1),
   ('R_ADMIN', 'api', 1, 1, 1),
   ('R_ADMIN', 'batch', 1, 1, 1),
@@ -114,6 +116,8 @@ INSERT INTO tb_dictionaries (dict_key, lang_code, dict_value) VALUES
   ('menu.dictionary', 'ko', '다국어 사전'),
   ('menu.license', 'en', 'Licenses'),
   ('menu.license', 'ko', '라이선스'),
+  ('menu.file', 'en', 'Files'),
+  ('menu.file', 'ko', '첨부파일'),
   ('menu.ops', 'en', 'Operations'),
   ('menu.ops', 'ko', '운영'),
   ('menu.api', 'en', 'APIs'),

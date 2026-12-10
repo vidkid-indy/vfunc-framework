@@ -71,14 +71,14 @@ async function clickSignIn() {
 const mailedCode = (email) => backend.mailedCode(email);
 
 async function closeWelcome() {
-  const popup = page.locator('[role="dialog"]:has-text("Welcome to SimpleFrontend01")');
+  const popup = page.locator('[role="dialog"]:has-text("Welcome to vfunc-framework")');
   await popup.waitFor();
   await popup.getByRole('button', { name: 'Close', exact: true }).last().click();
   await page.waitForSelector('[role="dialog"]', { state: 'detached' });
 }
 
 test('the login page reads the public calls: notices, questions, the licenses notice, the terms', async () => {
-  assert.equal(await page.isVisible('[data-ref="notices"] li:has-text("Welcome to SimpleFrontend01")'), true);
+  assert.equal(await page.isVisible('[data-ref="notices"] li:has-text("Welcome to vfunc-framework")'), true);
   assert.equal(await page.isVisible('[data-ref="faq"] li:has-text("How do I sign in?")'), true);
   assert.equal(await page.locator('[data-ref="notices"] li:has-text("A private")').count(), 0);
   await page.getByRole('button', { name: 'Open source licenses' }).click();
@@ -116,16 +116,16 @@ test('the user signs in: the shell shows who, the menu of the role; the cookie i
   const menu = await page.locator('.v-app nav').textContent();
   assert.match(menu, /Notices/);
   assert.doesNotMatch(menu, /Users and access|System|Operations/);
-  const cookies = (await context.cookies()).filter((c) => c.name === 'SBSESSION');
+  const cookies = (await context.cookies()).filter((c) => c.name === 'VFSESSION');
   assert.equal(cookies.length, 1);
   assert.equal(cookies[0].httpOnly, true);
   // (WebKit reports SameSite wrongly through Playwright, so the attribute is read from the header the server sends)
   const answer = await fetch(origin + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'vfunc' }, body: JSON.stringify({ userId: 'dev', password: 'Dev!23456' }) });
   const header = answer.headers.get('set-cookie') || '';
-  assert.match(header, /SBSESSION=/);
+  assert.match(header, /VFSESSION=/);
   assert.match(header, /HttpOnly/i);
   assert.match(header, /SameSite=Strict/i);
-  assert.equal(await page.evaluate(() => document.cookie.indexOf('SBSESSION')), -1, 'script cannot read the session cookie');
+  assert.equal(await page.evaluate(() => document.cookie.indexOf('VFSESSION')), -1, 'script cannot read the session cookie');
   // A reload keeps the session (auth.me knows the cookie) ...
   await page.reload({ waitUntil: 'load' });
   await page.waitForSelector('.v-app');

@@ -55,7 +55,7 @@ async function enter(userId, password, screen) {
   await page.locator('input[name="userId"]').fill(userId);
   await page.locator('input[name="password"]').first().fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  const popup = page.locator('[role="dialog"]:has-text("Welcome to SimpleFrontend01")');
+  const popup = page.locator('[role="dialog"]:has-text("Welcome to vfunc-framework")');
   await popup.waitFor();
   assert.ok(await popup.locator('.sf-richtext').count() > 0, 'the popup shows the notice as text');
   await popup.getByRole('button', { name: 'Close', exact: true }).last().click();
@@ -182,7 +182,7 @@ test('a popup notice has its dates and its target checked; the popup list follow
     out.userSees = (await call('boards.popups')).map((p) => p.title).join('|');
     return out;
   });
-  assert.deepEqual(result, { badDate: 'BAD_DATE', backwards: 'BAD_DATE', badTarget: 'BAD_TARGET', ok: 'ok', adminSees: 'Pop|Welcome to SimpleFrontend01', userSees: 'Welcome to SimpleFrontend01' });
+  assert.deepEqual(result, { badDate: 'BAD_DATE', backwards: 'BAD_DATE', badTarget: 'BAD_TARGET', ok: 'ok', adminSees: 'Pop|Welcome to vfunc-framework', userSees: 'Welcome to vfunc-framework' });
 });
 
 // --- the screens -----------------------------------------------------------------------------

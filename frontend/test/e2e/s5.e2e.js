@@ -56,7 +56,7 @@ async function signIn(userId, password) {
   await page.locator('input[name="userId"]').fill(userId);
   await page.locator('input[name="password"]').first().fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  const popup = page.locator('[role="dialog"]:has-text("Welcome to SimpleFrontend01")');
+  const popup = page.locator('[role="dialog"]:has-text("Welcome to vfunc-framework")');
   await popup.waitFor();
   await popup.getByRole('button', { name: 'Close', exact: true }).last().click();
   await page.waitForSelector('[role="dialog"]', { state: 'detached' });

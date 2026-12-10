@@ -59,7 +59,7 @@ async function signIn(userId, password) {
 async function enter(userId, password) {
   await signIn(userId, password);
   await page.waitForSelector('.v-app');
-  const popup = page.locator('[role="dialog"]:has-text("Welcome to SimpleFrontend01")');
+  const popup = page.locator('[role="dialog"]:has-text("Welcome to vfunc-framework")');
   await popup.waitFor();
   await popup.getByRole('button', { name: 'Close', exact: true }).last().click();
   await page.waitForSelector('[role="dialog"]', { state: 'detached' });
@@ -67,7 +67,7 @@ async function enter(userId, password) {
 
 test('the login page: the form, the latest notices and questions, the demo accounts that fill the form', async () => {
   assert.equal(await page.isVisible('h2:has-text("Sign in")'), true);
-  assert.equal(await page.isVisible('[data-ref="notices"] li:has-text("Welcome to SimpleFrontend01")'), true);
+  assert.equal(await page.isVisible('[data-ref="notices"] li:has-text("Welcome to vfunc-framework")'), true);
   assert.equal(await page.isVisible('[data-ref="faq"] li:has-text("How do I sign in?")'), true);
   assert.equal(await page.locator('[data-ref="notices"] li:has-text("A private")').count(), 0);
   if (!server.http) { // (the demo accounts are offered by the mock page only; a real server has its own accounts)
@@ -93,7 +93,7 @@ test('a wrong password shows the message and signs nobody in; five of them lock 
 test('the user signs in: the shell shows who, the menu of the role and a dashboard of their own; the popup notice can be hidden for the day', async () => {
   await signIn('user', 'User!2345');
   await page.waitForSelector('.v-app');
-  const popup = page.locator('[role="dialog"]:has-text("Welcome to SimpleFrontend01")');
+  const popup = page.locator('[role="dialog"]:has-text("Welcome to vfunc-framework")');
   await popup.waitFor();
   assert.equal(await popup.getByText('This is a sample site built on vfunc.js layer 3.').isVisible(), true);
   await popup.getByLabel('Do not show again today').check();
@@ -242,7 +242,7 @@ test('a phone-sized screen: the shell has no sideways scroll, the menu starts cl
   await page.waitForSelector('form[data-action="v-login"]');
   await signIn('user', 'User!2345');
   await page.waitForSelector('.v-app');
-  const popup = page.locator('[role="dialog"]:has-text("Welcome to SimpleFrontend01")');
+  const popup = page.locator('[role="dialog"]:has-text("Welcome to vfunc-framework")');
   await popup.waitFor();
   await popup.getByRole('button', { name: 'Close', exact: true }).last().click();
   await page.waitForSelector('[role="dialog"]', { state: 'detached' });

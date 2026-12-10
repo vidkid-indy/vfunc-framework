@@ -21,6 +21,7 @@ import { SettingsForm } from '../forms/SettingsForm.js';
 import { SysMessageForm } from '../forms/SysMessageForm.js';
 import { DictionaryForm } from '../forms/DictionaryForm.js';
 import { LicenseManageForm } from '../forms/LicenseManageForm.js';
+import { FileManageForm } from '../forms/FileManageForm.js';
 import { ApiManageForm } from '../forms/ApiManageForm.js';
 import { BatchManageForm } from '../forms/BatchManageForm.js';
 import { DbMigrationForm } from '../forms/DbMigrationForm.js';
@@ -31,7 +32,7 @@ import { placeholderFor, NotFoundForm, DeniedForm } from '../forms/PlaceholderFo
 
 /** The screens built so far, by the class name of tb_menus.program_id. */
 const BUILT = { DashboardForm, CodeManageForm, UserManageForm, RoleManageForm, RoleMenuMapForm, MenuManageForm, NoticeForm, BoardForm, FaqForm, QnaForm,
-  SettingsForm, SysMessageForm, DictionaryForm, LicenseManageForm, ApiManageForm, BatchManageForm, DbMigrationForm, AccessLogForm, MenuLogForm };
+  SettingsForm, SysMessageForm, DictionaryForm, LicenseManageForm, FileManageForm, ApiManageForm, BatchManageForm, DbMigrationForm, AccessLogForm, MenuLogForm };
 
 /** The menu of the server as the shell takes it, with the routes of its screens. */
 function build(tree) {

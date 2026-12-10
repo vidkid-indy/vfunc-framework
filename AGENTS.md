@@ -1,4 +1,4 @@
-# AGENTS.md — vfunc.product.simple
+# AGENTS.md — vfunc-framework
 
 Entry point for AI agents other than Claude Code (Codex, Cursor, OpenCode, …). The rules live in **`CLAUDE.md`** (Korean); read it before you start. If an `internal/` folder exists, also read `internal/CLAUDE.md` (maintainer only, not in the public repository).
 

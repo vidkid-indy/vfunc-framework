@@ -57,7 +57,7 @@ async function admin(screen) {
   await page.locator('input[name="userId"]').fill('admin');
   await page.locator('input[name="password"]').first().fill('Admin!2345');
   await page.getByRole('button', { name: 'Sign in' }).click();
-  const popup = page.locator('[role="dialog"]:has-text("Welcome to SimpleFrontend01")');
+  const popup = page.locator('[role="dialog"]:has-text("Welcome to vfunc-framework")');
   await popup.waitFor();
   await popup.getByRole('button', { name: 'Close', exact: true }).last().click();
   await page.waitForSelector('[role="dialog"]', { state: 'detached' });

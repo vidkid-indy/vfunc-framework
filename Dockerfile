@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Multi-stage build for vfunc.product.simple (backend bootJar + servable frontend assets).
+# Multi-stage build for vfunc-framework (backend bootJar + servable frontend assets).
 
 FROM eclipse-temurin:17-jdk AS build
 WORKDIR /src/backend
@@ -22,7 +22,7 @@ COPY frontend/js /app/frontend/js
 COPY frontend/locales /app/frontend/locales
 COPY frontend/vendor /app/frontend/vendor
 
-ENV SIMPLEBACKEND_STATIC_ROOT=/app
+ENV VFUNC_STATIC_ROOT=/app
 ENV SERVER_PORT=8080
 
 USER app

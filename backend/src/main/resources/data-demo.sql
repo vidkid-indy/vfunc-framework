@@ -10,7 +10,7 @@ INSERT INTO tb_licenses (library_name, version, license_type, homepage_url, used
   ('xlsx', '0.20.3', 'Apache-2.0', 'https://github.com/SheetJS/sheetjs', 'Excel export and import', 'Copyright (C) 2012-present SheetJS LLC', 'Licensed under the Apache License, Version 2.0.');
 
 INSERT INTO tb_boards (board_type, category, title, content, writer_id, writer_name, is_secret, is_popup, popup_start_date, popup_end_date, created_at) VALUES
-  ('NOTICE', 'GENERAL', 'Welcome to SimpleFrontend01', 'This is a sample site built on vfunc.js layer 3. Every list, form and editor here talks to a mock server in the page.', 'admin', 'Ada Admin', 0, 1, NULL, NULL, '2026-11-12 09:00:00'),
+  ('NOTICE', 'GENERAL', 'Welcome to vfunc-framework', 'This is a sample site built on vfunc.js layer 3. Every list, form and editor here talks to a mock server in the page.', 'admin', 'Ada Admin', 0, 1, NULL, NULL, '2026-11-12 09:00:00'),
   ('NOTICE', 'MAINTENANCE', 'Planned maintenance', 'The mock database is rebuilt on every page load, so nothing you change stays after a reload.', 'admin', 'Ada Admin', 0, 0, NULL, NULL, '2026-11-12 09:00:00'),
   ('FREE', NULL, 'How do I add a screen?', 'Make a class on the closest layout template and add a menu row.', 'user', 'Una User', 0, 0, NULL, NULL, '2026-11-12 09:00:00'),
   ('FREE', NULL, 'Tips for the grid', 'Give each row an id; the grid keeps selections by it.', 'dev', 'Dev Developer', 0, 0, NULL, NULL, '2026-11-12 09:00:00'),

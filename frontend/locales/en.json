@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "SimpleFrontend01",
+    "title": "vfunc-framework",
     "language": "Language",
     "logout": "Sign out",
     "user": "{name} ({role})",
@@ -369,6 +369,17 @@
     "text": "License text",
     "active": "In use",
     "deleteHint": "The libraries leave the list."
+  },
+  "files": {
+    "id": "No.",
+    "refType": "Group",
+    "refId": "Ref ID",
+    "name": "File name",
+    "size": "Size",
+    "uploader": "Uploader",
+    "createdAt": "Uploaded",
+    "upload": "Upload",
+    "download": "Download"
   },
   "api": {
     "query": "Search (id, name, path)",

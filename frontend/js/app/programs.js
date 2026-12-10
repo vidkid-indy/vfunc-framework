@@ -5,6 +5,6 @@
 
 export const PROGRAMS = [
   'DashboardForm', 'UserManageForm', 'RoleManageForm', 'RoleMenuMapForm', 'MenuManageForm', 'NoticeForm', 'BoardForm', 'FaqForm', 'QnaForm',
-  'CodeManageForm', 'SettingsForm', 'SysMessageForm', 'DictionaryForm', 'LicenseManageForm', 'ApiManageForm', 'BatchManageForm',
+  'CodeManageForm', 'SettingsForm', 'SysMessageForm', 'DictionaryForm', 'LicenseManageForm', 'FileManageForm', 'ApiManageForm', 'BatchManageForm',
   'DbMigrationForm', 'AccessLogForm', 'MenuLogForm'
 ];

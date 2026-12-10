@@ -111,7 +111,7 @@ jobs:
           ./gradlew bootJar --console=plain
           JAR=$(ls build/libs/*.jar | grep -v -- '-plain.jar' | head -n 1)
           SPRING_PROFILES_ACTIVE=prod,redis \
-          SIMPLEBACKEND_SECRET="ci-only-secret-0123456789abcdef0123456789abcdef" \
+          VFUNC_SECRET="ci-only-secret-0123456789abcdef0123456789abcdef" \
           SPRING_DATASOURCE_URL="jdbc:mariadb://127.0.0.1:3306/vfunc" \
           SPRING_DATASOURCE_USERNAME="vfunc" \
           SPRING_DATASOURCE_PASSWORD="ci-test-password" \
@@ -133,7 +133,7 @@ jobs:
           echo "App failed to start against MariaDB + Redis."
           exit 1
       - name: Verify Docker image build
-        run: docker build -t vfunc-product-simple:ci .
+        run: docker build -t vfunc-framework:ci .
 
   secrets:
     runs-on: ubuntu-latest

@@ -1,13 +1,13 @@
 # Contributing
 
-Thank you for your interest in contributing to `vfunc.product.simple`.
+Thank you for your interest in contributing to `vfunc-framework`.
 
 ## Rules
 
 - Read `CLAUDE.md` (or `AGENTS.md`) before making changes.
 - Sign off every commit with the Developer Certificate of Origin (`git commit -s`).
 - Do not commit secrets, personal paths, or internal documents (`internal/`).
-- Keep `frontend/js/api/routes.js` and `backend/src/main/java/vfunc/simplebackend/api/Calls.java` in sync.
+- Keep `frontend/js/api/routes.js` and `backend/src/main/java/vfunc/framework/api/Calls.java` in sync.
 - Run all checks before opening a pull request:
   - `cd backend && ./gradlew test bootJar`
   - `npm run check:design`

@@ -1,0 +1,174 @@
+{
+  "screen_id": "SCR_SYS_05",
+  "screen_code": "SYS_FILE_01",
+  "screen_name": "첨부파일 관리",
+  "meta": {
+    "module": "SYSTEM",
+    "author": "vfunc",
+    "version": "1.0",
+    "updated_at": "2026-12-10",
+    "status": "IMPLEMENTED"
+  },
+  "layout": {
+    "base_template": "VSearchGridForm",
+    "search_bar": true,
+    "master_content": "GRID",
+    "detail_content": null,
+    "orientation": null
+  },
+  "roles_permitted": ["R_ADMIN"],
+  "menu_registration": {
+    "menu_id": "file",
+    "parent_menu_id": "system",
+    "menu_name": "menu.file",
+    "program_id": "FileManageForm",
+    "sort_order": 19,
+    "role_grants": [
+      { "role_id": "R_ADMIN", "can_read": true, "can_write": true, "can_delete": true }
+    ]
+  },
+  "backend_apis": [
+    {
+      "api_id": "API_FILE_01",
+      "route_key": "files.list",
+      "name": "첨부파일 목록 조회",
+      "method": "GET",
+      "url": "/api/files",
+      "access": "USER",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_files",
+      "request_fields": [
+        { "name": "refType", "type": "string", "required": false, "source": "QUERY" },
+        { "name": "refId", "type": "string", "required": false, "source": "QUERY" }
+      ],
+      "response_fields": [
+        { "name": "file_id", "type": "number", "source_column": "tb_files.file_id" },
+        { "name": "ref_type", "type": "string", "source_column": "tb_files.ref_type" },
+        { "name": "ref_id", "type": "string", "source_column": "tb_files.ref_id" },
+        { "name": "original_name", "type": "string", "source_column": "tb_files.original_name" },
+        { "name": "content_type", "type": "string", "source_column": "tb_files.content_type" },
+        { "name": "file_size", "type": "number", "source_column": "tb_files.file_size" },
+        { "name": "uploader_id", "type": "string", "source_column": "tb_files.uploader_id" },
+        { "name": "created_at", "type": "datetime", "source_column": "tb_files.created_at" }
+      ]
+    },
+    {
+      "api_id": "API_FILE_02",
+      "route_key": "files.upload",
+      "name": "첨부파일 업로드",
+      "method": "POST",
+      "url": "/api/files/upload",
+      "access": "USER",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_files",
+      "request_fields": [
+        { "name": "file", "type": "file", "required": true, "source": "MULTIPART" },
+        { "name": "refType", "type": "string", "required": false, "source": "MULTIPART" },
+        { "name": "refId", "type": "string", "required": false, "source": "MULTIPART" }
+      ],
+      "response_fields": [
+        { "name": "file_id", "type": "number", "source_column": "tb_files.file_id" },
+        { "name": "original_name", "type": "string", "source_column": "tb_files.original_name" }
+      ]
+    },
+    {
+      "api_id": "API_FILE_03",
+      "route_key": "files.download",
+      "name": "첨부파일 다운로드",
+      "method": "GET",
+      "url": "/api/files/download",
+      "access": "USER",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_files",
+      "request_fields": [
+        { "name": "id", "type": "number", "required": true, "source": "QUERY" }
+      ],
+      "response_fields": []
+    },
+    {
+      "api_id": "API_FILE_04",
+      "route_key": "files.delete",
+      "name": "첨부파일 삭제 (업로더 본인 또는 관리자)",
+      "method": "POST",
+      "url": "/api/files/delete",
+      "access": "USER",
+      "status": "IMPLEMENTED",
+      "related_table": "tb_files",
+      "request_fields": [
+        { "name": "fileId", "type": "number", "required": true, "source": "BODY" }
+      ],
+      "response_fields": []
+    }
+  ],
+  "ui_elements": [
+    {
+      "element_no": 1,
+      "element_id": "EL_01",
+      "name": "검색 바 (참조 구분, 참조 ID)",
+      "component_type": "vf.VHBox",
+      "fields": [
+        { "key": "refType", "label": "구분", "type": "text" },
+        { "key": "refId", "label": "참조 ID", "type": "text" }
+      ]
+    },
+    {
+      "element_no": 2,
+      "element_id": "EL_02",
+      "name": "파일 툴바 (업로드·다운로드·삭제)",
+      "component_type": "vf.VToolbar"
+    },
+    {
+      "element_no": 3,
+      "element_id": "EL_03",
+      "name": "첨부파일 목록 그리드",
+      "component_type": "vf.VGrid"
+    }
+  ],
+  "validation_rules": [
+    { "field": "file", "condition": "!value || size > 5MB", "message": "5MB 이하의 허용된 확장자 파일만 업로드할 수 있습니다." }
+  ],
+  "functional_event_rules": [
+    {
+      "badge_no": "①",
+      "event_name": "ON_SEARCH_FILES",
+      "trigger_element": "[data-action=\"search\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_FILE_01",
+      "description": "구분·참조 ID 조건으로 첨부파일 목록을 조회한다."
+    },
+    {
+      "badge_no": "②",
+      "event_name": "ON_UPLOAD_FILE",
+      "trigger_element": "[data-action=\"upload\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_FILE_02",
+      "description": "파일 선택 후 멀티파트 업로드하고 목록을 갱신한다."
+    },
+    {
+      "badge_no": "③",
+      "event_name": "ON_DOWNLOAD_FILE",
+      "trigger_element": "[data-action=\"download\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_FILE_03",
+      "description": "선택한 첨부파일을 다운로드한다."
+    },
+    {
+      "badge_no": "④",
+      "event_name": "ON_DELETE_FILE",
+      "trigger_element": "[role=\"alertdialog\"]",
+      "action_type": "API_CALL",
+      "target_api_id": "API_FILE_04",
+      "description": "확인 모달 승인 후 선택한 첨부파일을 삭제한다."
+    }
+  ],
+  "test_scenarios": [
+    {
+      "scenario_id": "TS_01",
+      "name": "첨부파일 목록 조회·업로드·다운로드·삭제",
+      "covers_badges": ["①", "②", "③", "④"],
+      "steps": [
+        { "action": "ASSERT_VISIBLE", "selector": "[role=\"grid\"]" }
+      ]
+    }
+  ]
+}

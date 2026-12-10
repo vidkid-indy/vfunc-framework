@@ -69,7 +69,7 @@ cd backend
 ### 2. Docker Compose 실행 (App + MariaDB 11.4 + Redis 7)
 ```bash
 cp .env.example .env
-# .env 파일에 32자 이상의 SIMPLEBACKEND_SECRET과 DB 비밀번호 입력
+# .env 파일에 32자 이상의 VFUNC_SECRET과 DB 비밀번호 입력
 docker compose up --build
 ```
 브라우저에서 `http://localhost:8080/` 접속.

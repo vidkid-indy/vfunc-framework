@@ -42,7 +42,7 @@ export async function startBackend() {
   }
   const port = await freePort();
   const origin = 'http://127.0.0.1:' + port;
-  const child = spawn('java', ['-jar', jar, '--server.port=' + port, '--simplebackend.static-root=' + REPO], {
+  const child = spawn('java', ['-jar', jar, '--server.port=' + port, '--vfunc.static-root=' + REPO], {
     cwd: PROJECT,
     env: Object.assign({}, process.env, { SPRING_PROFILES_ACTIVE: 'demo,e2e' }),
     stdio: ['ignore', 'pipe', 'pipe']

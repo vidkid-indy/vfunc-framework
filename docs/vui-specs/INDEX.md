@@ -19,6 +19,7 @@
 | `SCR_SYS_02` | `SysMessageForm` | 시스템 문구 (약관·개인정보처리방침) | `VSearchGridForm` | `R_ADMIN` | 예약 | — |
 | `SCR_SYS_03` | `DictionaryForm` | 다국어 사전 | `VSearchGridForm` | `R_ADMIN` | 예약 | — |
 | `SCR_SYS_04` | `LicenseManageForm` | 오픈소스 라이선스 관리 | `VSearchGridForm` | `R_ADMIN` | 예약 | — |
+| `SCR_SYS_05` | `FileManageForm` | 첨부파일 관리 | `VSearchGridForm` | `R_ADMIN` | `IMPLEMENTED` | [SCR_SYS_05.json](SCR_SYS_05.json) |
 | `SCR_OPS_01` | `ApiManageForm` | API 목록·이력 관리 | `VSearchGridGridForm` | `R_ADMIN`, `R_DEV` | 예약 | — |
 | `SCR_OPS_02` | `BatchManageForm` | 배치 작업·개인정보 감사 로그 | `VSearchGridGridForm` | `R_ADMIN` | 예약 | — |
 | `SCR_OPS_03` | `DbMigrationForm` | DB 이전 | `VSingleBodyForm` | `R_ADMIN` | 예약 | — |

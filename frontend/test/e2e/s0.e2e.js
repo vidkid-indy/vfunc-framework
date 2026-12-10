@@ -51,7 +51,7 @@ async function fresh() {
 }
 
 test('the page starts under its CSP with the mock database: the visitor sees the login page, nothing is logged', async () => {
-  assert.equal(await page.title(), 'SimpleFrontend01');
+  assert.equal(await page.title(), 'vfunc-framework');
   assert.equal(await page.isVisible('form[data-action="v-login"]'), true);
   assert.deepEqual(problems, []);
 });
@@ -230,8 +230,8 @@ test('the dashboard numbers depend on the role; the latest posts leave out the s
   assert.equal(result.qnaPublic, 0, 'the questions are not on the public page');
   assert.equal(result.popupsAnon, 'UNAUTHENTICATED');
   assert.equal(result.statsAnon, 'UNAUTHENTICATED');
-  assert.deepEqual(result.user, { users: false, qnaWaiting: false, apis: null, notices: 2, popups: ['Welcome to SimpleFrontend01'] });
-  assert.deepEqual(result.admin, { users: true, qnaWaiting: true, apis: 5, notices: 2, popups: ['Welcome to SimpleFrontend01'] });
-  assert.deepEqual(result.dev, { users: false, qnaWaiting: false, apis: 5, notices: 2, popups: ['Welcome to SimpleFrontend01'] });
+  assert.deepEqual(result.user, { users: false, qnaWaiting: false, apis: null, notices: 2, popups: ['Welcome to vfunc-framework'] });
+  assert.deepEqual(result.admin, { users: true, qnaWaiting: true, apis: 5, notices: 2, popups: ['Welcome to vfunc-framework'] });
+  assert.deepEqual(result.dev, { users: false, qnaWaiting: false, apis: 5, notices: 2, popups: ['Welcome to vfunc-framework'] });
   assert.deepEqual(problems, []);
 });

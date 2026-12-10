@@ -14,7 +14,7 @@
 
 ## 이 프로젝트는 무엇인가
 
-**vfunc.product.simple** — `vfunc.js`(layer1~3) 기반 프론트엔드(`frontend/`)와 Spring Boot + MyBatis 백엔드(`backend/`)로 구성된 완성형 관리자·업무 애플리케이션입니다. 라이선스는 Apache-2.0입니다.
+**vfunc-framework** — `vfunc.js`(layer1~3) 기반 프론트엔드(`frontend/`)와 Spring Boot + MyBatis 백엔드(`backend/`)로 구성된 완성형 관리자·업무 애플리케이션입니다. 라이선스는 Apache-2.0입니다.
 
 - 프론트엔드(`frontend/`): 빌드 도구가 필요 없는 순수 Vanilla JS(ESM) + `vfunc` 1.4.0 / `vfunc-class` 0.8.0(`vendor/vfunc/`). 오프라인 모의 서버(`sql.js`)와 실제 HTTP 모드(`?mode=http`)를 모두 지원합니다.
 - 백엔드(`backend/`): Java 17 + Gradle + Spring Boot 4 + MyBatis + H2/MySQL. 프론트엔드를 같은 출처(`/`)에서 서빙하며 `Calls.java` 호출표 기반 기본 거부 보안을 적용합니다.

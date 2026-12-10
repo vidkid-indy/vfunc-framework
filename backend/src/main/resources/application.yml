@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
 # Without a profile the "demo" profile runs: an in-memory H2 database, the three demo accounts, a
 # generated secret. For a real server set SPRING_PROFILES_ACTIVE=prod and the environment variables
-# SIMPLEBACKEND_SECRET (32+ characters), SPRING_DATASOURCE_URL / _USERNAME / _PASSWORD (see README).
+# VFUNC_SECRET (32+ characters), SPRING_DATASOURCE_URL / _USERNAME / _PASSWORD (see README).
 spring:
   profiles:
     default: demo
   application:
-    name: simple-backend
+    name: vfunc-framework
   session:
     store-type: none               # standalone default; enable "redis" profile for Spring Session Redis
   web:
@@ -34,7 +34,7 @@ server:
     session:
       timeout: 30m
       cookie:
-        name: SBSESSION
+        name: VFSESSION
         http-only: true
         same-site: strict
         secure: true               # the demo profile turns this off for http://localhost
@@ -44,9 +44,9 @@ mybatis:
     map-underscore-to-camel-case: true
     call-setters-on-nulls: true      # a null column stays in a result map, as the screens expect (null, not missing)
 
-simplebackend:
-  secret: ${SIMPLEBACKEND_SECRET:}
-  static-root: ${SIMPLEBACKEND_STATIC_ROOT:..}
+vfunc:
+  secret: ${VFUNC_SECRET:}
+  static-root: ${VFUNC_STATIC_ROOT:..}
   storage:
-    dir: ${SIMPLEBACKEND_STORAGE_DIR:${java.io.tmpdir}/vfunc-uploads}
-    max-file-bytes: ${SIMPLEBACKEND_MAX_FILE_BYTES:5242880}
+    dir: ${VFUNC_STORAGE_DIR:${java.io.tmpdir}/vfunc-uploads}
+    max-file-bytes: ${VFUNC_MAX_FILE_BYTES:5242880}

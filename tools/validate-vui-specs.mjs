@@ -20,7 +20,7 @@ const REPO = fileURLToPath(new URL('../', import.meta.url));
 const SPECS_DIR = join(REPO, 'docs', 'vui-specs');
 const ROUTES_FILE = join(REPO, 'frontend', 'js', 'api', 'routes.js');
 const PROGRAMS_FILE = join(REPO, 'frontend', 'js', 'app', 'programs.js');
-const CALLS_FILE = join(REPO, 'backend', 'src', 'main', 'java', 'vfunc', 'simplebackend', 'api', 'Calls.java');
+const CALLS_FILE = join(REPO, 'backend', 'src', 'main', 'java', 'vfunc', 'framework', 'api', 'Calls.java');
 
 export const ALLOWED_TEMPLATES = new Set([
   'VDashboardForm',

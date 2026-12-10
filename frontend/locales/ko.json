@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "SimpleFrontend01",
+    "title": "vfunc-framework",
     "language": "언어",
     "logout": "로그아웃",
     "user": "{name} ({role})",
@@ -369,6 +369,17 @@
     "text": "라이선스 본문",
     "active": "사용 중",
     "deleteHint": "라이브러리가 목록에서 사라집니다."
+  },
+  "files": {
+    "id": "번호",
+    "refType": "구분",
+    "refId": "참조 ID",
+    "name": "파일명",
+    "size": "크기",
+    "uploader": "업로더",
+    "createdAt": "등록 시각",
+    "upload": "업로드",
+    "download": "다운로드"
   },
   "api": {
     "query": "검색 (아이디, 이름, 경로)",

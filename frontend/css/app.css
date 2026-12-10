@@ -104,11 +104,38 @@ body {
   align-items: flex-end;
 }
 
-/* Give VTree the same surface, border and radius as VGrid/.vf-table (upstream UP-002). */
+/* Give VTree the same surface, border, radius and typography as VGrid/.vf-table (upstream UP-002, UP-003). */
 .v-layout-form .vf-tree,
 [role="dialog"] .vf-tree {
   padding: var(--vf-space-2);
+  font-size: var(--vf-font-size-sm);
+  line-height: var(--vf-line-height);
   background: var(--vf-color-surface);
   border: 1px solid var(--vf-color-border);
   border-radius: var(--vf-radius-md);
+}
+
+/* Keep GNB right-side controls compact on a single row without squishing buttons/select-buttons (upstream UP-004). */
+.v-app__header-end {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.v-app__header-end > * {
+  flex: 0 0 auto;
+}
+.v-app__header-end .vf-field,
+.v-app__header-end .vf-select,
+.sf-login__tools .vf-field,
+.sf-login__tools .vf-select {
+  inline-size: auto;
+}
+.v-app__header-end .vf-button,
+.v-app__header-end .vf-badge,
+.v-app__header-end .vf-select-button,
+.v-app__header-end .vf-select-button__option,
+.sf-login__tools .vf-select-button,
+.sf-login__tools .vf-select-button__option {
+  white-space: nowrap;
+  flex-wrap: nowrap;
 }

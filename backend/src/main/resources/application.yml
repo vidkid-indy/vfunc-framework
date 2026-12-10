@@ -12,7 +12,11 @@ spring:
       add-mappings: false          # files are served only by StaticFilesConfig
   sql:
     init:
-      mode: never                  # Bootstrap runs the scripts itself (it must be safe to run twice)
+      mode: never                  # Flyway owns DDL; Bootstrap seeds base/demo rows
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
 
 server:
   port: 8080

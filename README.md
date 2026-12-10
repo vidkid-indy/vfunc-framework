@@ -21,6 +21,13 @@ cd backend
 Open `http://127.0.0.1:8080/` (redirects to `/?mode=http`, demo profile with in-memory H2).
 Demo accounts (demo profile only): `admin` / `Admin!2345`, `user` / `User!2345`, `dev` / `Dev!23456`.
 
+### Full stack with Docker Compose (MariaDB 11 + Redis 7) / Docker Compose 실행
+```bash
+cp .env.example .env   # fill in SIMPLEBACKEND_SECRET (32+ chars) and DB passwords
+docker compose up --build
+```
+Open `http://localhost:8080/`.
+
 ### Frontend only (Mock mode) / 프론트엔드 단독 실행 (모의 서버)
 ```bash
 python -m http.server 8080

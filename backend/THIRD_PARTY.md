@@ -15,6 +15,8 @@ Spring Boot manages (see `build.gradle`; Dependabot keeps them current).
 | HikariCP | connection pool | Apache-2.0 |
 | Hibernate Validator | request validation | Apache-2.0 |
 | H2 Database | embedded database (default profile) | MPL-2.0 or EPL-1.0 |
+| Flyway (`flyway-core`, `flyway-mysql`) | database schema migrations | Apache-2.0 |
+| MariaDB Connector/J (`mariadb-java-client`) | JDBC driver for MariaDB / MySQL 8 | LGPL-2.1 |
 | JUnit 5 (tests only) | tests | EPL-2.0 |
 | Logback, SLF4J | logging | EPL-1.0 / LGPL-2.1 (Logback), MIT (SLF4J) |
 

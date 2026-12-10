@@ -72,6 +72,58 @@ jobs:
       - run: npm run test:backend
       - run: npm run test:backend:all
 
+  docker-and-db:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_DATABASE: vfunc
+          MARIADB_USER: vfunc
+          MARIADB_PASSWORD: ci-test-password
+          MARIADB_ROOT_PASSWORD: ci-root-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Verify Flyway migration and prod startup against MariaDB 11
+        working-directory: backend
+        run: |
+          ./gradlew bootJar --console=plain
+          JAR=$(ls build/libs/*.jar | grep -v -- '-plain.jar' | head -n 1)
+          SPRING_PROFILES_ACTIVE=prod \
+          SIMPLEBACKEND_SECRET="ci-only-secret-0123456789abcdef0123456789abcdef" \
+          SPRING_DATASOURCE_URL="jdbc:mariadb://127.0.0.1:3306/vfunc" \
+          SPRING_DATASOURCE_USERNAME="vfunc" \
+          SPRING_DATASOURCE_PASSWORD="ci-test-password" \
+          SPRING_MAIL_HOST="localhost" \
+          SERVER_SERVLET_SESSION_COOKIE_SECURE="false" \
+          java -jar "$JAR" --server.port=18080 &
+          APP_PID=$!
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18080/api/config/public >/dev/null 2>&1; then
+              echo "App started and Flyway migrated MariaDB successfully."
+              kill $APP_PID
+              exit 0
+            fi
+            sleep 2
+          done
+          kill $APP_PID || true
+          echo "App failed to start against MariaDB."
+          exit 1
+      - name: Verify Docker image build
+        run: docker build -t vfunc-product-simple:ci .
+
   secrets:
     runs-on: ubuntu-latest
     env:

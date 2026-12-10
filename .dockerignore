@@ -1,0 +1,16 @@
+.git
+.github
+internal
+node_modules
+test-results
+playwright-report
+backend/build
+backend/.gradle
+backend/bin
+backend/test
+frontend/test
+docs
+tools
+.env
+.env.*
+*.md

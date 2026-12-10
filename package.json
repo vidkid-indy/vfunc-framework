@@ -1,8 +1,16 @@
 {
-  "name": "vfunc-product-simple",
-  "version": "0.1.0",
-  "description": "Full-stack admin and business application built on vfunc.js layer 3 (no-build Vanilla JS) and Spring Boot + MyBatis.",
+  "name": "vfunc-framework",
+  "version": "0.5.1",
+  "description": "Full-stack admin and business application framework built on vfunc.js layer 3 (no-build Vanilla JS) and Spring Boot + MyBatis.",
   "license": "Apache-2.0",
+  "homepage": "https://github.com/vidkid-indy/vfunc-framework#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vidkid-indy/vfunc-framework.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vidkid-indy/vfunc-framework/issues"
+  },
   "private": true,
   "type": "module",
   "scripts": {

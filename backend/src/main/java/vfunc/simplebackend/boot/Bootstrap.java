@@ -83,9 +83,8 @@ public class Bootstrap implements InitializingBean {
         }
     }
 
-    /** Creates the tables and fills an empty database (base data; sample data and accounts in the demo profile). */
+    /** Fills an empty database after Flyway creates the tables (base data; sample data and accounts in the demo profile). */
     private void seed() {
-        run("schema.sql");
         if (count("SELECT COUNT(*) FROM tb_roles") == 0) {
             run("data-base.sql");
         }
@@ -107,6 +106,9 @@ public class Bootstrap implements InitializingBean {
                     "SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = SCHEMA() AND TABLE_TYPE = 'BASE TABLE'",
                     String.class);
             for (String table : tables) {
+                if (table.equalsIgnoreCase("flyway_schema_history")) {
+                    continue;
+                }
                 if (table.matches("[A-Za-z0-9_]+")) {
                     jdbc.execute("TRUNCATE TABLE " + table + " RESTART IDENTITY"); // ids start at 1 again, as in a new database
                 }

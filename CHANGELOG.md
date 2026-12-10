@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.5.1] - 2026-12-10
+
+### Added
+- **VUI-Specs (`docs/vui-specs/`)**: 3-way validator (`routes.js` + `Calls.java` + `programs.js`) with mock-first lifecycle (`PLANNED`, `MOCK_ONLY`, `IMPLEMENTED`), unit tests (`npm run test:tools`), screen catalog (`INDEX.md`), and 6 reference screen specs (`SCR_AUTH_01`, `SCR_DASH_01`, `SCR_ADM_01`, `SCR_ADM_02`, `SCR_ADM_05`, `SCR_BRD_04`).
+- **Database migrations (Flyway)**: migrated DDL to `backend/src/main/resources/db/migration/V1__init_schema.sql`, added `mariadb-java-client` (LGPL-2.1, MariaDB 11 / MySQL 8 compatible), preserved `flyway_schema_history` during E2E `reseed()`, and added `FlywayMigrationTest`.
+- **Docker & CI**: added multi-stage `Dockerfile`, `.dockerignore`, `docker-compose.yml` (App + MariaDB 11.4 + Redis 7), `.env.example`, and `docker-and-db` GitHub Actions job.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added

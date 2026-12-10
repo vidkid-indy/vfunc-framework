@@ -71,9 +71,13 @@ public class ApiGuardFilter extends OncePerRequestFilter {
         if (!HEADER_VALUE.equals(request.getHeader(HEADER))) {
             return false;
         }
-        if (request.getContentLengthLong() != 0) { // a body (or a chunked one) has to be JSON
+        if (request.getContentLengthLong() != 0) { // JSON required, except multipart on /api/files/upload
             String type = request.getContentType();
-            if (type == null || !type.toLowerCase().startsWith("application/json")) {
+            String lower = type == null ? "" : type.toLowerCase();
+            boolean isJson = lower.startsWith("application/json");
+            boolean isUploadMultipart = "/api/files/upload".equals(request.getRequestURI())
+                    && lower.startsWith("multipart/form-data");
+            if (!isJson && !isUploadMultipart) {
                 return false;
             }
         }

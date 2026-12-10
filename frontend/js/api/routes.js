@@ -72,5 +72,9 @@ export const routes = {
   'boards.save': ['POST', '/boards/save'], // notice and FAQ: administrator; board and questions: the writer
   'boards.delete': ['POST', '/boards/delete'], // the writer or an administrator
   'boards.answer': ['POST', '/boards/answer'], // administrator
-  'dashboard.stats': ['GET', '/dashboard/stats']
+  'dashboard.stats': ['GET', '/dashboard/stats'],
+  'files.upload': ['POST', '/files/upload'],
+  'files.list': ['GET', '/files'],
+  'files.download': ['GET', '/files/download'],
+  'files.delete': ['POST', '/files/delete']
 };

@@ -90,7 +90,7 @@ class PermissionMatrixTest {
                 checked++;
             }
         }
-        org.junit.jupiter.api.Assertions.assertEquals(67 * 4, checked);
+        org.junit.jupiter.api.Assertions.assertEquals(71 * 4, checked);
     }
 
     @Test

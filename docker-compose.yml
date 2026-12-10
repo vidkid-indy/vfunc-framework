@@ -67,6 +67,10 @@ services:
       SIMPLEBACKEND_ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:8080}
       # Set false only for local HTTP testing without TLS termination at Nginx
       SERVER_SERVLET_SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-true}
+      SIMPLEBACKEND_STORAGE_DIR: /data/uploads
+    volumes:
+      - upload_data:/data/uploads
 
 volumes:
   db_data:
+  upload_data:

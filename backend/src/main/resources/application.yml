@@ -47,3 +47,6 @@ mybatis:
 simplebackend:
   secret: ${SIMPLEBACKEND_SECRET:}
   static-root: ${SIMPLEBACKEND_STATIC_ROOT:..}
+  storage:
+    dir: ${SIMPLEBACKEND_STORAGE_DIR:${java.io.tmpdir}/vfunc-uploads}
+    max-file-bytes: ${SIMPLEBACKEND_MAX_FILE_BYTES:5242880}

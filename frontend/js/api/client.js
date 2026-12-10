@@ -64,3 +64,43 @@ export async function call(name, params) {
   const { runMock } = await import('../mock/server.js');
   return runMock(name, data);
 }
+
+/**
+ * Uploads a File via multipart/form-data (HTTP mode) or in-memory mock store (mock mode).
+ * @param {File} file
+ * @param {{ refType?: string, refId?: string }} [meta]
+ * @returns {Promise<Object>}
+ */
+export async function uploadFile(file, meta) {
+  const options = meta || {};
+  if (config.mode !== 'http') {
+    const { runMock } = await import('../mock/server.js');
+    return runMock('files.upload', { file, refType: options.refType || 'GENERAL', refId: options.refId || '' });
+  }
+  const form = new FormData();
+  if (file) form.append('file', file);
+  if (options.refType) form.append('refType', String(options.refType));
+  if (options.refId != null) form.append('refId', String(options.refId));
+  const url = new URL(config.baseUrl + routes['files.upload'][1], location.origin);
+  const response = await fetch(url, {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { Accept: 'application/json', 'X-Requested-With': 'vfunc' },
+    body: form
+  });
+  const raw = await response.text().catch(() => '');
+  let body = null;
+  try { body = raw ? JSON.parse(raw) : null; } catch (error) { body = null; }
+  if (!response.ok) {
+    const error = body && body.error ? body.error : {};
+    throw new ApiError(error.code || 'HTTP_' + response.status, error.message || response.statusText, response.status);
+  }
+  return body;
+}
+
+/** Returns the same-origin download URL for a stored file id (HTTP mode). */
+export function downloadFileUrl(fileId) {
+  const url = new URL(config.baseUrl + routes['files.download'][1], location.origin);
+  url.searchParams.set('id', String(fileId));
+  return url.toString();
+}

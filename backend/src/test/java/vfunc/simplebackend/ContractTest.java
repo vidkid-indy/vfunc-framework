@@ -39,7 +39,7 @@ class ContractTest {
     @Test
     void theTableListsTheCallsOfTheFrontEnd() throws Exception {
         Map<String, String[]> routes = routes();
-        assertEquals(67, routes.size(), "routes.js should list 67 calls");
+        assertEquals(71, routes.size(), "routes.js should list 71 calls");
         assertEquals(routes.size(), Calls.ALL.size(), "the table has a different number of calls");
         for (Calls.Call call : Calls.ALL) {
             String[] row = routes.get(call.name());
@@ -74,7 +74,7 @@ class ContractTest {
         assertEquals(11, Calls.withAccess(Calls.Access.PUBLIC).size());
         assertEquals(5, Calls.withAccess(Calls.Access.ADMIN_OR_DEV).size());
         assertEquals(36, Calls.withAccess(Calls.Access.ADMIN).size());
-        assertEquals(15, Calls.withAccess(Calls.Access.USER).size());
+        assertEquals(19, Calls.withAccess(Calls.Access.USER).size());
     }
 
     @Test

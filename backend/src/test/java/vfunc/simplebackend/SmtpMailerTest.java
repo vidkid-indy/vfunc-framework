@@ -95,7 +95,7 @@ class SmtpMailerTest {
             sender.setHost("127.0.0.1");
             sender.setPort(smtp.port());
             sender.setDefaultEncoding("UTF-8");
-            AppProperties properties = new AppProperties("x", null, null, null, null, new AppProperties.Mail("smtp", "no-reply@example.test"));
+            AppProperties properties = new AppProperties("x", null, null, null, null, new AppProperties.Mail("smtp", "no-reply@example.test"), null);
             new SmtpMailer(sender, properties).send("user@example.test", "Your verification code / 인증 코드", "Your code is 123456.\n인증 코드는 123456 입니다.");
 
             String all = String.join("\n", smtp.lines);
@@ -114,7 +114,7 @@ class SmtpMailerTest {
         JavaMailSenderImpl sender = new JavaMailSenderImpl();
         sender.setHost("127.0.0.1");
         sender.setPort(1); // nobody listens here
-        AppProperties properties = new AppProperties("x", null, null, null, null, new AppProperties.Mail("smtp", "no-reply@example.test"));
+        AppProperties properties = new AppProperties("x", null, null, null, null, new AppProperties.Mail("smtp", "no-reply@example.test"), null);
         org.junit.jupiter.api.Assertions.assertThrows(org.springframework.mail.MailException.class,
                 () -> new SmtpMailer(sender, properties).send("user@example.test", "s", "b"));
     }

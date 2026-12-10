@@ -91,7 +91,11 @@ public final class Calls {
         new Call("boards.save", HttpMethod.POST, "/api/boards/save", Access.USER),
         new Call("boards.delete", HttpMethod.POST, "/api/boards/delete", Access.USER),
         new Call("boards.answer", HttpMethod.POST, "/api/boards/answer", Access.ADMIN),
-        new Call("dashboard.stats", HttpMethod.GET, "/api/dashboard/stats", Access.USER)
+        new Call("dashboard.stats", HttpMethod.GET, "/api/dashboard/stats", Access.USER),
+        new Call("files.upload", HttpMethod.POST, "/api/files/upload", Access.USER),
+        new Call("files.list", HttpMethod.GET, "/api/files", Access.USER),
+        new Call("files.download", HttpMethod.GET, "/api/files/download", Access.USER),
+        new Call("files.delete", HttpMethod.POST, "/api/files/delete", Access.USER)
     );
 
     private static final Map<String, Call> BY_KEY = ALL.stream().collect(Collectors.toUnmodifiableMap(

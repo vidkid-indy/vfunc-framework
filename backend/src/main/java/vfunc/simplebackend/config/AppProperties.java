@@ -15,10 +15,11 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @param csp            the Content-Security-Policy header of every answer
  * @param limits         request limits (per client address and per target)
  * @param mail           how mail leaves: "outbox" (a table and the log: demo and tests) or "smtp"
+ * @param storage        local upload storage directory and single-file byte limit
  */
 @ConfigurationProperties(prefix = "simplebackend")
 public record AppProperties(String secret, String staticRoot, List<String> allowedOrigins, String csp,
-                            Limits limits, Mail mail) {
+                            Limits limits, Mail mail, Storage storage) {
 
     /** @param authPerMinute calls of sign in, register, one-time code and reset per client address and minute
      *  @param otpPer10Minutes codes sent for one target in ten minutes */
@@ -45,6 +46,18 @@ public record AppProperties(String secret, String staticRoot, List<String> allow
         }
     }
 
+    /** @param dir local directory for uploaded files; @param maxFileBytes max size per file (default 5 MB) */
+    public record Storage(String dir, Long maxFileBytes) {
+        public Storage {
+            if (dir == null || dir.isBlank()) {
+                dir = System.getProperty("java.io.tmpdir") + "/vfunc-uploads";
+            }
+            if (maxFileBytes == null || maxFileBytes <= 0) {
+                maxFileBytes = 5L * 1024 * 1024;
+            }
+        }
+    }
+
     public AppProperties {
         if (staticRoot == null || staticRoot.isBlank()) {
             staticRoot = "..";
@@ -62,6 +75,9 @@ public record AppProperties(String secret, String staticRoot, List<String> allow
         }
         if (mail == null) {
             mail = new Mail(null, null);
+        }
+        if (storage == null) {
+            storage = new Storage(null, null);
         }
     }
 }

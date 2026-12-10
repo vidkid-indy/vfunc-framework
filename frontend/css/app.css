@@ -139,3 +139,17 @@ body {
   white-space: nowrap;
   flex-wrap: nowrap;
 }
+
+/* Lock the shell to the viewport so GNB stays fixed and menu navigation never auto-scrolls the page (upstream UP-005). */
+.v-app {
+  block-size: 100vh;
+  block-size: 100dvh;
+  overflow: hidden;
+}
+.v-app__body {
+  min-block-size: 0;
+  overflow: hidden;
+}
+.v-app__sidebar {
+  overflow-y: auto;
+}

@@ -250,3 +250,26 @@ test('a phone-sized screen: the shell has no sideways scroll, the menu starts cl
   assert.equal(await page.getAttribute('.v-app', 'data-state'), 'collapsed', 'the menu starts closed on a phone');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 360, 'no sideways scroll: ' + await page.evaluate(() => document.documentElement.scrollWidth));
 });
+
+test('reloading keeps the signed-in session and current route, and menu clicks never scroll the window', async () => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.evaluate(() => sessionStorage.clear());
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForSelector('form[data-action="v-login"]');
+  await signIn('admin', 'Admin!2345');
+  await page.waitForSelector('.v-app');
+  const popup = page.locator('[role="dialog"]:has-text("Welcome to vfunc-framework")');
+  await popup.waitFor();
+  await popup.getByRole('button', { name: 'Close', exact: true }).last().click();
+  await page.waitForSelector('[role="dialog"]', { state: 'detached' });
+
+  await page.locator('nav a[href="#/menu"]').click();
+  await page.waitForSelector('main .vf-tree');
+  assert.equal(await page.evaluate(() => window.scrollY), 0, 'window must stay at top (GNB not scrolled off)');
+
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForSelector('.v-app');
+  await page.waitForSelector('main .vf-tree');
+  assert.equal(await page.evaluate(() => location.hash), '#/menu', 'current route hash must survive F5');
+  assert.equal(await page.evaluate(() => window.scrollY), 0, 'window must stay at top after reload');
+});

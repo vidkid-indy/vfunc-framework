@@ -162,6 +162,41 @@ code {
 }
 .clone-box code { background: none; padding: 0; font-size: 0.9rem; }
 
+.docker-card {
+  margin-top: 24px;
+}
+.docker-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.docker-card-head h3 {
+  margin: 0;
+}
+.docker-lead {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.code-block {
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.code-block code {
+  background: none;
+  padding: 0;
+  color: var(--text-strong);
+}
+
 .section { padding: 64px 0; }
 .section-alt {
   background: var(--bg-alt);

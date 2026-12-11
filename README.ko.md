@@ -80,7 +80,22 @@ cd backend
 - `user` / `User!2345` (일반 사용자)
 - `dev` / `Dev!23456` (개발자)
 
-### 2. Docker Compose 실행 (App + MariaDB 11.4 + Redis 7)
+### 2. Docker 단일 컨테이너 실행 (간단 단독 버전, 어느 PC에서든 실행)
+저장소 클론이나 Java 설치 없이 바로 실행 (`linux/amd64` · `linux/arm64` 멀티아키텍처):
+```bash
+docker run --rm -p 8080:8080 \
+  -e SPRING_PROFILES_ACTIVE=demo \
+  -e SERVER_ADDRESS=0.0.0.0 \
+  -e VFUNC_ALLOWED_ORIGINS=http://localhost:8080,http://127.0.0.1:8080 \
+  ghcr.io/vidkid-indy/vfunc-framework:latest
+```
+또는 로컬 소스에서 `.env` 설정 없이 바로 빌드·실행:
+```bash
+docker compose -f docker-compose.standalone.yml up --build
+```
+브라우저에서 `http://localhost:8080/` 접속 (실제 Spring Boot 백엔드 + 내장 H2 DB + 프론트엔드 + 파일 업로드 모두 동작).
+
+### 3. 풀버전 Docker Compose 실행 (Nginx + App + MariaDB 11.4 + Redis 7)
 ```bash
 cp .env.example .env
 # .env 파일에 32자 이상의 VFUNC_SECRET과 DB 비밀번호 입력

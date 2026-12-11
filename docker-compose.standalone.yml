@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+# Single-container standalone demo (Spring Boot + embedded H2 + built-in frontend, no .env required).
+# Run from any PC with Docker:
+#   docker compose -f docker-compose.standalone.yml up --build
+# Then open http://localhost:8080/
+# Never expose this demo profile on a public network (demo account passwords are public).
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: demo
+      SERVER_ADDRESS: 0.0.0.0
+      VFUNC_ALLOWED_ORIGINS: http://localhost:${APP_PORT:-8080},http://127.0.0.1:${APP_PORT:-8080}
+      VFUNC_STORAGE_DIR: /data/uploads
+    volumes:
+      - standalone_uploads:/data/uploads
+
+volumes:
+  standalone_uploads:

@@ -82,7 +82,22 @@ Demo accounts (`demo` profile only — refused outside `demo`):
 - `user` / `User!2345` (Standard user)
 - `dev` / `Dev!23456` (Developer)
 
-### 2. Docker Compose (App + MariaDB 11.4 + Redis 7)
+### 2. Single-Container Docker (Standalone Demo, Any PC)
+Run without cloning or installing Java (published to GHCR for `linux/amd64` & `linux/arm64`):
+```bash
+docker run --rm -p 8080:8080 \
+  -e SPRING_PROFILES_ACTIVE=demo \
+  -e SERVER_ADDRESS=0.0.0.0 \
+  -e VFUNC_ALLOWED_ORIGINS=http://localhost:8080,http://127.0.0.1:8080 \
+  ghcr.io/vidkid-indy/vfunc-framework:latest
+```
+Or build and run locally from this repository (no `.env` needed):
+```bash
+docker compose -f docker-compose.standalone.yml up --build
+```
+Open `http://localhost:8080/` (full Spring Boot backend + embedded H2 + frontend + file uploads).
+
+### 3. Full Clustered Docker Compose (Nginx + App + MariaDB 11.4 + Redis 7)
 ```bash
 cp .env.example .env
 # Edit .env and set a 32+ character VFUNC_SECRET and DB passwords

@@ -11,7 +11,8 @@ RUN ./gradlew bootJar -x test --no-daemon --console=plain \
     && cp build/libs/*-SNAPSHOT.jar /src/app.jar 2>/dev/null || cp $(ls build/libs/*.jar | grep -v -- '-plain.jar' | head -n 1) /src/app.jar
 
 FROM eclipse-temurin:17-jre
-RUN groupadd --system app && useradd --system --gid app app
+RUN groupadd --system app && useradd --system --gid app app \
+    && mkdir -p /data/uploads && chown -R app:app /data/uploads
 WORKDIR /app
 
 COPY --from=build /src/app.jar /app/app.jar
@@ -23,6 +24,7 @@ COPY frontend/locales /app/frontend/locales
 COPY frontend/vendor /app/frontend/vendor
 
 ENV VFUNC_STATIC_ROOT=/app
+ENV VFUNC_STORAGE_DIR=/data/uploads
 ENV SERVER_PORT=8080
 
 USER app

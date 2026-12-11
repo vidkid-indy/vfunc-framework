@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="description" content="Full-stack admin and business web framework on vfunc.js (layer 3) + Spring Boot 4 + MyBatis + Flyway + VUI-Specs — part of the vfunc Vani Family.">
+  <title>vfunc-framework — Full-Stack Framework in the vfunc Vani Family</title>
+  <link rel="icon" type="image/png" href="./assets/img/vani/favicon.png">
+  <link rel="alternate" hreflang="ko" href="./index.html">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="./en.html" class="brand">
+        <img class="brand-mascot" src="./assets/img/vani/vani-icon.png" alt="" width="30" height="30" decoding="async">
+        <span>vfunc<span class="brand-dot">-framework</span></span>
+        <span class="layer-mark" title="vfunc-class (Layer 3)">layer 3</span>
+        <span class="badge">v0.5.1</span>
+      </a>
+      <div class="nav-links">
+        <a href="#quickstart">Quick Start</a>
+        <a href="#demo">Live Demo</a>
+        <a href="#pipeline">AI Pipeline</a>
+        <a href="#contents">What's Inside</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <a href="https://vidkid-indy.github.io/vfunc/en/" class="nav-family" target="_blank" rel="noopener noreferrer">vfunc.js ↗</a>
+        <a href="https://vidkid-indy.github.io/vfunc/en/family.html" target="_blank" rel="noopener noreferrer">Vani Family ↗</a>
+        <a href="./index.html" hreflang="ko" lang="ko">한국어</a>
+        <a href="https://github.com/vidkid-indy/vfunc-framework" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">vfunc Vani Family · Layer 3 (vfunc-class) + Spring Boot 4</p>
+        <h1 class="hero-title">One clone to launch<br>a full-stack app with AI</h1>
+        <p class="hero-subtitle">
+          No-build Vanilla JS front end (<code>vfunc.js</code> + in-browser SQLite mock server),
+          Spring Boot 4 + MyBatis + Flyway back end, screen-level UI specs (<code>docs/vui-specs/</code>),
+          and Stage 0–3 AI prompts in one repository.
+        </p>
+
+        <div class="hero-actions">
+          <a href="./demo/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">▶ Launch Live Demo</a>
+          <a href="https://github.com/vidkid-indy/vfunc-framework/archive/refs/tags/v0.5.1.zip" class="btn btn-secondary">⬇ Download v0.5.1 ZIP</a>
+          <a href="https://vidkid-indy.github.io/vfunc/en/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">vfunc.js Docs ↗</a>
+        </div>
+
+        <div class="clone-box">
+          <code>git clone https://github.com/vidkid-indy/vfunc-framework.git</code>
+        </div>
+      </div>
+
+      <figure class="vani-frame">
+        <img src="./assets/img/vani/vani-class.webp" alt="vfunc mascot vani presenting an app layout board" width="280" height="280" decoding="async">
+        <figcaption>vfunc-framework vani · Signature prop: App board · Layer 3</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <section id="quickstart" class="section">
+    <div class="container">
+      <h2 class="section-title">Start with AI in 4 Steps</h2>
+      <p class="section-lead">Open the repository in your AI IDE and type a single sentence to begin.</p>
+
+      <div class="grid-4">
+        <article class="card">
+          <div class="step-num">1</div>
+          <h3>Clone or Download</h3>
+          <p>Run <code>git clone</code> or download the <code>v0.5.1</code> ZIP. Front end, back end, and AI prompt kit are all included.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">2</div>
+          <h3>Open Folder</h3>
+          <p>Open the repository root in your workspace. Zero front-end bundler or build config required.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">3</div>
+          <h3>Start AI Session</h3>
+          <p>Open a fresh chat in Claude Code, Antigravity, Cursor, Codex, or your preferred coding agent.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">4</div>
+          <h3>Send One Prompt</h3>
+          <p>The agent reads <code>START_HERE.md</code> and <code>CLAUDE.md</code> and guides you step by step.</p>
+        </article>
+      </div>
+
+      <div class="prompt-box">
+        <span class="prompt-label">Type this</span>
+        <code>Read START_HERE.md and let's begin</code>
+      </div>
+      <p class="prompt-note">
+        In Korean you can simply type <code>시작해 볼까?</code>.
+      </p>
+    </div>
+  </section>
+
+  <section id="demo" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Live Demo &amp; One-Line Docker Run</h2>
+      <p class="section-lead">
+        Explore all 21 screens right in your browser with the in-page <code>sql.js</code> mock server,
+        or boot the full Spring Boot 4 back end in one Docker command.
+      </p>
+
+      <div class="demo-panel">
+        <div class="demo-info">
+          <h3>21 Built-In Screens &amp; 73 APIs</h3>
+          <ul class="check-list">
+            <li>Sign-in, Registration (live password rules), 6-digit OTP, Password Reset, My Page, 5 CSS Themes</li>
+            <li>Role-based Dashboard (click-to-filter cards), Common Codes, Users (agreement history), Roles, Tree Menus</li>
+            <li>Notices (scheduled popups), Free Board, FAQ, Q&amp;A (secret posts &amp; admin answers), SunEditor</li>
+            <li>Settings, Versioned Terms/Privacy (history viewer), i18n Dictionary, Licenses, <strong>File Manager</strong>, API Catalog (vertical splitter), Batch/Logs, Excel I/O</li>
+          </ul>
+          <a href="./demo/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">▶ Open Live Demo</a>
+        </div>
+
+        <div class="demo-accounts">
+          <h3>Demo Accounts (Mock &amp; demo profile only)</h3>
+          <table class="table">
+            <thead>
+              <tr><th>User ID</th><th>Password</th><th>Role</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>admin</code></td><td><code>Admin!2345</code></td><td>Administrator (all 21 screens)</td></tr>
+              <tr><td><code>user</code></td><td><code>User!2345</code></td><td>Standard user (content screens)</td></tr>
+              <tr><td><code>dev</code></td><td><code>Dev!23456</code></td><td>Developer (content + API catalog)</td></tr>
+            </tbody>
+          </table>
+          <p class="small-note">Under <code>prod</code>, startup is automatically refused if any demo account remains.</p>
+        </div>
+      </div>
+
+      <div class="card docker-card">
+        <div class="docker-card-head">
+          <h3>One-Line Standalone Full-Stack Docker (Any PC)</h3>
+          <span class="badge">linux/amd64 · linux/arm64</span>
+        </div>
+        <p class="docker-lead">
+          No clone and no JDK required — runs Spring Boot 4 + embedded H2 + built-in front end + file uploads
+          at <code>http://localhost:8080/</code>.
+        </p>
+        <pre class="code-block"><code>docker run --rm -p 8080:8080 \
+  -e SPRING_PROFILES_ACTIVE=demo \
+  -e SERVER_ADDRESS=0.0.0.0 \
+  -e VFUNC_ALLOWED_ORIGINS=http://localhost:8080,http://127.0.0.1:8080 \
+  ghcr.io/vidkid-indy/vfunc-framework:latest</code></pre>
+        <p class="small-note">
+          Or build locally without <code>.env</code>: <code>docker compose -f docker-compose.standalone.yml up --build</code>.
+          Never expose the <code>demo</code> profile on a public network.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pipeline" class="section">
+    <div class="container">
+      <h2 class="section-title">Stage 0 → 3 AI Development Pipeline</h2>
+      <p class="section-lead">Use <code>docs/vui-specs/SCR_*.json</code> as the single source of truth from mock-first UX to Spring Boot integration.</p>
+
+      <div class="pipeline-wrap">
+        <figure class="vani-frame">
+          <img src="./assets/img/vani/vani-ai.webp" alt="vfunc mascot vani holding an AI rules checklist" width="220" height="220" decoding="async">
+          <figcaption>AI Buddy vani · Rules &amp; Spec Validation</figcaption>
+        </figure>
+
+        <div class="grid-4">
+          <article class="card">
+            <span class="stage-tag">Stage 0</span>
+            <h3>Plan &amp; Design</h3>
+            <p>Turn a raw idea into RBAC, menu tree, screen list, API contracts, and DDL.</p>
+          </article>
+          <article class="card">
+            <span class="stage-tag">Stage 1</span>
+            <h3>VUI-Spec JSON</h3>
+            <p>Author <code>SCR_*.json</code> per screen and validate with <code>npm run check:specs</code>.</p>
+          </article>
+          <article class="card">
+            <span class="stage-tag">Stage 2</span>
+            <h3>Mock-First UI</h3>
+            <p>Build Forms, Mock handlers, menus, and i18n under <code>MOCK_ONLY</code> to finalize UX first.</p>
+          </article>
+          <article class="card">
+            <span class="stage-tag">Stage 3</span>
+            <h3>Real Backend</h3>
+            <p>Implement Flyway, <code>Calls.java</code>, Controller/Service/Mapper, and JUnit, then promote to <code>IMPLEMENTED</code>.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contents" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">What's Inside</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Repository Layout</h3>
+          <ul class="check-list">
+            <li><code>START_HERE.md</code> / <code>CLAUDE.md</code> / <code>AGENTS.md</code> — AI onboarding entry point and architecture/security/design rules</li>
+            <li><code>frontend/</code> — No-build Vanilla JS (<code>vfunc</code> 1.4.0 + <code>vfunc-class</code> 0.8.0) + <code>sql.js</code> mock + 55 E2E tests</li>
+            <li><code>backend/</code> — Java 17 + Spring Boot 4 + MyBatis + Flyway + optional Redis + 78 JUnit tests</li>
+            <li><code>docs/vui-specs/</code> — Screen spec schema (<code>SCHEMA.md</code>), index, and 7 reference specs</li>
+            <li><code>docs/ai-prompts/</code> — Stage 0–3 prompts and front-end / back-end cheatsheets</li>
+            <li><code>Dockerfile</code> · <code>docker-compose.standalone.yml</code> · <code>docker-compose.yml</code> · <code>deploy/nginx/</code> — Standalone and clustered deployment</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Three Run Modes (One Codebase)</h3>
+          <table class="table">
+            <thead>
+              <tr><th>Mode</th><th>Stack</th><th>Command</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Docker Standalone</strong></td>
+                <td>Single container (App + embedded H2 + front end, public GHCR image)</td>
+                <td><code>docker compose -f docker-compose.standalone.yml up --build</code></td>
+              </tr>
+              <tr>
+                <td><strong>Local JDK Dev</strong></td>
+                <td>App + embedded H2, in-memory session &amp; rate limiter (no Docker needed)</td>
+                <td><code>cd backend &amp;&amp; ./gradlew bootRun</code></td>
+              </tr>
+              <tr>
+                <td><strong>Full Clustered</strong></td>
+                <td>Nginx → App 1..N (<code>prod,redis</code>) → MariaDB 11.4 + Redis 7</td>
+                <td><code>docker compose up --build</code></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="small-note">Develop and test on any PC with just JDK 17 + Node — no local DB or Docker required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 vfunc-framework · vfunc Vani Family · Apache License 2.0</span>
+      <div class="footer-links">
+        <a href="https://vidkid-indy.github.io/vfunc/en/" target="_blank" rel="noopener noreferrer">vfunc.js</a>
+        <a href="https://vidkid-indy.github.io/vfunc/en/family.html" target="_blank" rel="noopener noreferrer">Vani Family</a>
+        <a href="./demo/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+        <a href="./index.html" hreflang="ko" lang="ko">한국어</a>
+        <a href="https://github.com/vidkid-indy/vfunc-framework" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,52 +1,126 @@
 /* SPDX-License-Identifier: Apache-2.0 */
+/* vfunc-framework homepage — Vani Family Look (vanilla cream + caramel brown + baby pink). */
+
 :root {
-  --bg: #0b1120;
-  --bg-alt: #0f172a;
-  --surface: #111827;
-  --border: #1e293b;
-  --text: #e2e8f0;
-  --text-strong: #f8fafc;
-  --muted: #94a3b8;
-  --primary: #38bdf8;
-  --primary-hover: #7dd3fc;
-  --primary-ink: #082f49;
-  --radius: 12px;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  --primary: #7a4a1f;
+  --primary-hover: #633b17;
+  --primary-active: #4e2e11;
+  --primary-soft: #f6e7c8;
+  --on-primary: #ffffff;
+
+  --bg: #fffdf7;
+  --bg-alt: #f8f1e0;
+  --surface: #ffffff;
+  --surface-muted: #f8f1e0;
+  --topbar-bg: rgba(255, 253, 247, 0.9);
+
+  --text: #2b1d12;
+  --text-strong: #2b1d12;
+  --muted: #5e4d3c;
+
+  --border: #eadfc8;
+  --border-strong: #d2c09d;
+  --focus-ring: 0 0 0 3px rgba(156, 94, 20, 0.35);
+
+  --hero-bg: linear-gradient(135deg, #fdf6e2 0%, #f9eccb 100%);
+  --hero-border: #e6d5af;
+  --code-bg: #fdfaf2;
+  --art-bg: #fdf6e2;
+  --art-border: #e6d5af;
+  --art-shadow: 0 14px 32px rgba(62, 58, 53, 0.12);
+  --card-shadow: 0 4px 12px rgba(62, 58, 53, 0.06);
+  --card-hover-shadow: 0 10px 24px rgba(62, 58, 53, 0.1);
+
+  --pink: #ffb7b2;
+  --pink-soft: #fff0ee;
+  --layer3-border: #c2410c;
+  --layer3-bg: #ffedd5;
+  --layer3-text: #9a3412;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #e9c27a;
+    --primary-hover: #f2d294;
+    --primary-active: #f7e0b0;
+    --primary-soft: #3a2d1c;
+    --on-primary: #2b1d12;
+
+    --bg: #17120d;
+    --bg-alt: #1e1812;
+    --surface: #211a13;
+    --surface-muted: #2b2219;
+    --topbar-bg: rgba(23, 18, 13, 0.9);
+
+    --text: #f5ebdd;
+    --text-strong: #fff8ee;
+    --muted: #c4b39c;
+
+    --border: #3a2f24;
+    --border-strong: #57483a;
+    --focus-ring: 0 0 0 3px rgba(233, 194, 122, 0.45);
+
+    --hero-bg: linear-gradient(135deg, #2b2219 0%, #211912 100%);
+    --hero-border: #4a3b2c;
+    --code-bg: #1c1610;
+    --art-bg: #fdf6e2;
+    --art-border: #5a4937;
+    --art-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    --card-hover-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+
+    --pink: #e09a95;
+    --pink-soft: #362522;
+    --layer3-border: #fb923c;
+    --layer3-bg: #431407;
+    --layer3-text: #fed7aa;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
 body {
   margin: 0;
+  font-family: var(--font);
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans);
-  line-height: 1.6;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
+
 a { color: var(--primary); text-decoration: none; }
 a:hover { color: var(--primary-hover); }
+:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 6px; }
+
 code {
-  font-family: var(--font-mono);
-  font-size: 0.9em;
-  background: rgba(56, 189, 248, 0.12);
-  color: #bae6fd;
-  padding: 0.12em 0.4em;
-  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  padding: 0.12em 0.42em;
+  border-radius: 6px;
+  color: var(--primary-active);
 }
 
 .container {
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
+/* --- Topbar (Vani Family GNB) --- */
 .navbar {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: rgba(11, 17, 32, 0.9);
-  backdrop-filter: blur(8px);
+  z-index: 20;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
 .nav-inner {
@@ -54,150 +128,211 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 60px;
+  min-height: 62px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  flex-wrap: wrap;
 }
 .brand {
-  color: var(--text-strong);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+.brand:hover { color: var(--primary); }
+.brand-mascot {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--art-bg);
+  object-fit: cover;
+  flex: none;
+}
+.brand-dot { color: var(--primary); }
+
+.layer-mark {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid var(--layer3-border);
+  background: var(--layer3-bg);
+  color: var(--layer3-text);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-active);
+  border: 1px solid var(--border-strong);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.nav-links a {
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav-links a:hover {
+  color: var(--text-strong);
+  background: var(--surface-muted);
+}
+.nav-links a.nav-family {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.nav-links a.nav-family:hover {
+  color: var(--primary-active);
+}
+.nav-sep {
+  color: var(--border-strong);
+  user-select: none;
+  padding: 0 2px;
+}
+
+/* --- Hero (Two-column Vani Cream Hero) --- */
+.hero {
+  background: var(--hero-bg);
+  border-bottom: 1px solid var(--hero-border);
+  padding: 56px 0 52px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(240px, 340px);
+  gap: 40px;
+  align-items: center;
+}
+.eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-}
-.badge {
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.16);
-  color: var(--primary);
-}
-.nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  font-size: 0.92rem;
-}
-.nav-links a { color: var(--muted); }
-.nav-links a:hover { color: var(--text-strong); }
-
-.hero {
-  padding: 72px 0 56px;
-  text-align: center;
-  border-bottom: 1px solid var(--border);
-}
-.eyebrow {
   margin: 0 0 14px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--primary);
-  letter-spacing: 0.02em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary-active);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
 }
 .hero-title {
-  margin: 0 auto 18px;
-  max-width: 760px;
-  font-size: clamp(2rem, 4.5vw, 3rem);
-  line-height: 1.2;
+  margin: 0 0 16px;
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  line-height: 1.22;
   color: var(--text-strong);
+  letter-spacing: -0.02em;
 }
 .hero-subtitle {
-  margin: 0 auto 28px;
-  max-width: 720px;
+  margin: 0 0 24px;
   color: var(--muted);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
 }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 22px;
+  gap: 6px;
+  padding: 11px 20px;
   border-radius: 10px;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   border: 1px solid transparent;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 .btn-primary {
   background: var(--primary);
-  color: var(--primary-ink);
+  color: var(--on-primary);
 }
 .btn-primary:hover {
   background: var(--primary-hover);
-  color: var(--primary-ink);
+  color: var(--on-primary);
 }
 .btn-secondary {
   background: var(--surface);
   color: var(--text-strong);
-  border-color: #334155;
+  border-color: var(--border-strong);
 }
 .btn-secondary:hover {
   border-color: var(--primary);
-  color: var(--text-strong);
+  color: var(--primary);
 }
 .btn-ghost {
   background: transparent;
   color: var(--muted);
-  border-color: var(--border);
+  border-color: var(--border-strong);
 }
 .btn-ghost:hover {
   color: var(--text-strong);
-  border-color: #334155;
+  background: var(--surface);
 }
 .clone-box {
   display: inline-block;
-  margin-top: 4px;
-  padding: 10px 16px;
+  padding: 9px 14px;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: 10px;
   max-width: 100%;
   overflow-x: auto;
 }
-.clone-box code { background: none; padding: 0; font-size: 0.9rem; }
-
-.docker-card {
-  margin-top: 24px;
-}
-.docker-card-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.docker-card-head h3 {
-  margin: 0;
-}
-.docker-lead {
-  margin: 0 0 14px;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-.code-block {
-  margin: 0 0 12px;
-  padding: 14px 16px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow-x: auto;
-  font-size: 0.88rem;
-  line-height: 1.55;
-}
-.code-block code {
+.clone-box code {
   background: none;
+  border: 0;
   padding: 0;
-  color: var(--text-strong);
+  font-size: 0.86rem;
 }
 
-.section { padding: 64px 0; }
+/* Vani Mascot Art Frame (Rule: always inside #FDF6E2 cream card) */
+.vani-frame {
+  margin: 0;
+  padding: 18px 18px 14px;
+  background: var(--art-bg);
+  border: 1.5px solid var(--art-border);
+  border-radius: 20px;
+  box-shadow: var(--art-shadow);
+  text-align: center;
+}
+.vani-frame img {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+.vani-frame figcaption {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #5e4d3c;
+}
+
+/* --- Sections --- */
+.section { padding: 60px 0; }
 .section-alt {
   background: var(--bg-alt);
   border-top: 1px solid var(--border);
@@ -206,18 +341,28 @@ code {
 .section-title {
   margin: 0 0 10px;
   text-align: center;
-  font-size: 1.75rem;
+  font-size: 1.7rem;
   color: var(--text-strong);
+  letter-spacing: -0.015em;
 }
 .section-lead {
-  margin: 0 auto 36px;
+  margin: 0 auto 34px;
   max-width: 720px;
   text-align: center;
   color: var(--muted);
 }
 
-.flow-wrap { margin: 0 0 28px; }
-.flow-svg { width: 100%; height: auto; display: block; }
+/* --- 4-Step Flow --- */
+.flow-wrap {
+  margin: 0 auto 28px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  overflow-x: auto;
+}
+.flow-svg { display: block; width: 100%; min-width: 680px; height: auto; }
 
 .grid-4 {
   display: grid;
@@ -233,54 +378,99 @@ code {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 22px;
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--card-hover-shadow);
 }
 .card h3 {
   margin: 0 0 10px;
-  color: var(--text-strong);
   font-size: 1.05rem;
+  color: var(--text-strong);
 }
-.card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
-.step-num, .stage-tag {
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-active);
+  border: 1px solid var(--border-strong);
+  font-weight: 800;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+.stage-tag {
   display: inline-block;
   margin-bottom: 10px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--primary);
-  background: rgba(56, 189, 248, 0.14);
-  padding: 2px 10px;
+  padding: 2px 9px;
   border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--pink-soft);
+  color: var(--primary-active);
+  border: 1px solid var(--pink);
 }
 
 .prompt-box {
-  margin: 28px auto 10px;
-  max-width: 480px;
-  background: var(--surface);
-  border: 1.5px solid var(--primary);
-  border-radius: var(--radius);
-  padding: 16px 20px;
+  margin: 28px auto 8px;
+  max-width: 560px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding: 14px 20px;
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
 }
-.prompt-label { font-size: 0.82rem; color: var(--muted); }
-.prompt-box code { font-size: 1.05rem; font-weight: 700; }
-.prompt-note { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 0; }
+.prompt-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.prompt-box code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.prompt-note {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
 
+/* --- Demo & Docker --- */
 .demo-panel {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 20px;
-}
-.demo-info, .demo-accounts {
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 24px;
+  padding: 28px;
+  box-shadow: var(--card-shadow);
 }
 .demo-info h3, .demo-accounts h3 {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
+  font-size: 1.1rem;
   color: var(--text-strong);
 }
 .check-list {
@@ -290,41 +480,105 @@ code {
   font-size: 0.93rem;
 }
 .check-list li { margin-bottom: 8px; }
+.check-list li::marker { color: var(--primary); }
 
 .table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
-  margin-bottom: 12px;
 }
 .table th, .table td {
   text-align: left;
-  padding: 10px 8px;
+  padding: 9px 10px;
   border-bottom: 1px solid var(--border);
 }
-.table th { color: var(--text-strong); font-weight: 700; }
-.table td { color: var(--muted); }
-.small-note { margin: 0; color: var(--muted); font-size: 0.84rem; }
+.table th {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.82rem;
+  background: var(--surface-muted);
+}
+.small-note {
+  margin: 12px 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
 
+.docker-card { margin-top: 22px; }
+.docker-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.docker-card-head h3 { margin: 0; }
+.docker-lead {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.code-block {
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  background: var(--code-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+.code-block code {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--text-strong);
+}
+
+/* --- Pipeline with Vani AI Art --- */
+.pipeline-wrap {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.pipeline-wrap .grid-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* --- Footer --- */
 .footer {
-  padding: 28px 0;
   border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 26px 0;
   font-size: 0.88rem;
   color: var(--muted);
 }
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
-.footer-links { display: flex; gap: 16px; }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-links a { color: var(--muted); }
+.footer-links a:hover { color: var(--primary); }
 
-@media (max-width: 900px) {
+/* --- Responsive --- */
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-actions { justify-content: center; }
+  .vani-frame { max-width: 300px; margin: 0 auto; }
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid-2, .demo-panel { grid-template-columns: 1fr; }
+  .demo-panel, .grid-2, .pipeline-wrap { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .grid-4 { grid-template-columns: 1fr; }
-  .nav-links { display: none; }
+  .grid-4, .pipeline-wrap .grid-4 { grid-template-columns: 1fr; }
+  .prompt-box { flex-direction: column; text-align: center; }
 }
